@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estudio de paletas — Cartelera</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&family=Oswald:wght@400;600&family=Roboto:wght@400;500&family=Playfair+Display:wght@600;700&family=Lato:wght@400;700&family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Página de estudio (neutra) ---------- */
+    :root {
+      --font-title: 'Bebas Neue', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --title-transform: none;
+    }
+    body { background: #f4f4f6; color: #222; font-family: system-ui, sans-serif; }
+    .study-header { background: #fff; border-bottom: 1px solid #ddd; }
+    .font-picker .btn { font-size: .85rem; }
+
+    /* ---------- Variables por paleta ---------- */
+    .palette-1 { --bg:#0F0F14; --surface:#1A1A23; --primary:#C1272D; --on-primary:#FFFFFF; --accent:#E0B04B; --text:#F2F2F2; --muted:#9A9AA8; }
+    .palette-2 { --bg:#0B0A1A; --surface:#17152E; --primary:#FF3D8B; --on-primary:#0B0A1A; --accent:#2DE2E6; --text:#EDEBFF; --muted:#A9A6C9; }
+    .palette-3 { --bg:#FFF8EE; --surface:#FFFFFF; --primary:#B3202A; --on-primary:#FFFFFF; --accent:#1F3A5F; --text:#1E1E1E; --muted:#5C5C5C; }
+
+    /* ---------- Muestras ---------- */
+    .swatch { border-radius: .5rem; overflow: hidden; border: 1px solid #0001; background: #fff; height: 100%; }
+    .swatch-color { height: 80px; }
+    .swatch-info { padding: .5rem .75rem; font-size: .8rem; }
+    .swatch-info code { color: #333; font-size: .85rem; }
+
+    /* ---------- Vista previa ---------- */
+    .preview { background: var(--bg); color: var(--text); font-family: var(--font-body); border-radius: .75rem; overflow: hidden; }
+    .preview h1, .preview h2, .preview h3, .preview .brand { font-family: var(--font-title); letter-spacing: .03em; }
+    .preview-nav { background: var(--surface); padding: .75rem 1.25rem; display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+    .preview-nav .brand { font-size: 1.6rem; color: var(--primary); margin: 0; }
+    .preview-nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+    .preview-nav a.active { color: var(--text); border-bottom: 2px solid var(--primary); }
+    .btn-pal { background: var(--primary); color: var(--on-primary); border: 0; font-weight: 600; }
+    .btn-pal:hover { filter: brightness(1.1); color: var(--on-primary); }
+    .btn-pal-outline { background: transparent; color: var(--text); border: 1px solid var(--muted); }
+    .btn-pal-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .movie-card { background: var(--surface); border-radius: .5rem; overflow: hidden; height: 100%; }
+    .poster { aspect-ratio: 2 / 3; display: flex; align-items: flex-end; padding: .5rem; }
+    .poster-1 { background: #3A6186; }
+    .poster-2 { background: #8A4F2A; }
+    .poster-3 { background: #2F5D50; }
+    .poster-4 { background: #5B2C6F; }
+    .rating { background: var(--bg); color: var(--accent); font-weight: 600; font-size: .8rem; padding: .15rem .45rem; border-radius: .3rem; }
+    .movie-card h3 { font-size: 1.15rem; margin: 0; color: var(--text); }
+    .movie-card .meta { color: var(--muted); font-size: .8rem; }
+    .later { color: var(--accent); background: none; border: 0; font-size: .8rem; padding: 0; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <header class="study-header py-4 mb-4">
+    <div class="container">
+      <h1 class="h3 mb-1">Estudio de paletas — Cartelera</h1>
+      <p class="text-secondary mb-3">Tres opciones de color con muestras, contraste WCAG y una vista previa de la app. Cambia la tipografía para verla aplicada a todas.</p>
+      <div class="font-picker d-flex flex-wrap gap-2" role="group" aria-label="Tipografía">
+        <button class="btn btn-dark" data-title="'Bebas Neue', sans-serif" data-body="'Inter', sans-serif">A · Bebas Neue + Inter</button>
+        <button class="btn btn-outline-dark" data-title="'Oswald', sans-serif" data-body="'Roboto', sans-serif">B · Oswald + Roboto</button>
+        <button class="btn btn-outline-dark" data-title="'Playfair Display', serif" data-body="'Lato', sans-serif">C · Playfair Display + Lato</button>
+        <button class="btn btn-outline-dark" data-title="'Montserrat', sans-serif" data-body="'Open Sans', sans-serif">D · Montserrat + Open Sans</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pb-5" id="palettes"></main>
+
+  <script>
+    const palettes = [
+      {
+        id: 1, name: 'Sala oscura', tag: 'Recomendada',
+        desc: 'Elegante y sobria, la más "de cine". Deja todo el protagonismo a los pósters.',
+        colors: [
+          ['Fondo', '#0F0F14', 'Fondo general'],
+          ['Superficie', '#1A1A23', 'Tarjetas, navbar, modales'],
+          ['Primario', '#C1272D', 'Botones, enlaces activos'],
+          ['Acento', '#E0B04B', 'Valoraciones, destacados'],
+          ['Texto', '#F2F2F2', 'Texto principal'],
+          ['Texto secundario', '#9A9AA8', 'Fechas, metadatos'],
+        ],
+        contrast: [['Texto / fondo', 17.07], ['Secundario / fondo', 6.88], ['Acento / fondo', 9.54], ['Blanco / primario', 5.84]],
+      },
+      {
+        id: 2, name: 'Neón retro', tag: '',
+        desc: 'Llamativa, estilo synthwave / autocine de los 80. Arriesga más.',
+        colors: [
+          ['Fondo', '#0B0A1A', 'Fondo general'],
+          ['Superficie', '#17152E', 'Tarjetas, navbar'],
+          ['Primario', '#FF3D8B', 'Botones, activos'],
+          ['Acento', '#2DE2E6', 'Valoraciones, hover'],
+          ['Texto', '#EDEBFF', 'Texto principal'],
+          ['Texto secundario', '#A9A6C9', 'Metadatos'],
+        ],
+        contrast: [['Texto / fondo', 16.72], ['Secundario / fondo', 8.38], ['Primario / fondo', 5.87], ['Acento / fondo', 12.24]],
+      },
+      {
+        id: 3, name: 'Palomitas', tag: 'Clara',
+        desc: 'Cálida y cercana, aunque los pósters destacan menos que sobre fondo oscuro.',
+        colors: [
+          ['Fondo', '#FFF8EE', 'Fondo general (crema)'],
+          ['Superficie', '#FFFFFF', 'Tarjetas'],
+          ['Primario', '#B3202A', 'Botones'],
+          ['Acento', '#1F3A5F', 'Valoraciones, títulos'],
+          ['Texto', '#1E1E1E', 'Texto principal'],
+          ['Texto secundario', '#5C5C5C', 'Metadatos'],
+        ],
+        contrast: [['Texto / fondo', 15.81], ['Secundario / fondo', 6.34], ['Primario / fondo', 6.31], ['Blanco / primario', 6.65], ['Acento / fondo', 10.89]],
+      },
+    ];
+
+    const movies = [
+      ['Horizonte rojo', '2026 · Acción', '7.8'],
+      ['La última función', '2025 · Drama', '8.4'],
+      ['Bosque de cristal', '2026 · Fantasía', '6.9'],
+      ['Señal nocturna', '2026 · Thriller', '7.2'],
+    ];
+
+    const swatchHTML = ([name, hex, use]) => `
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="swatch">
+          <div class="swatch-color" style="background:${hex}"></div>
+          <div class="swatch-info">
+            <strong>${name}</strong><br><code>${hex}</code>
+            <div class="text-secondary">${use}</div>
+          </div>
+        </div>
+      </div>`;
+
+    const contrastHTML = ([label, ratio]) => `
+      <span class="badge ${ratio >= 7 ? 'text-bg-success' : 'text-bg-primary'} me-1 mb-1">
+        ${label}: ${ratio.toFixed(2)} · ${ratio >= 7 ? 'AAA' : 'AA'}
+      </span>`;
+
+    const movieHTML = ([title, meta, rating], i) => `
+      <div class="col-6 col-md-3">
+        <article class="movie-card">
+          <div class="poster poster-${i + 1}"><span class="rating">★ ${rating}</span></div>
+          <div class="p-2">
+            <h3>${title}</h3>
+            <div class="meta mb-1">${meta}</div>
+            <button class="later">+ Ver más tarde</button>
+          </div>
+        </article>
+      </div>`;
+
+    const paletteHTML = (p) => `
+      <section class="mb-5">
+        <div class="d-flex align-items-baseline gap-2 mb-1">
+          <h2 class="h4 mb-0">Opción ${p.id} — ${p.name}</h2>
+          ${p.tag ? `<span class="badge text-bg-warning">${p.tag}</span>` : ''}
+        </div>
+        <p class="text-secondary mb-3">${p.desc}</p>
+
+        <div class="row g-3 mb-3">${p.colors.map(swatchHTML).join('')}</div>
+        <div class="mb-3">${p.contrast.map(contrastHTML).join('')}</div>
+
+        <div class="preview palette-${p.id} shadow-sm">
+          <nav class="preview-nav">
+            <span class="brand">Cartelera</span>
+            <a href="#" class="active">Cartelera</a>
+            <a href="#">Catálogo</a>
+            <a href="#">Ver más tarde</a>
+            <button class="btn btn-sm btn-pal-outline ms-auto">Cerrar sesión</button>
+          </nav>
+          <div class="p-4">
+            <h1 class="mb-1">En cartelera</h1>
+            <p class="muted mb-3">Los estrenos de esta semana. Texto secundario de ejemplo para ver el contraste.</p>
+            <div class="d-flex gap-2 mb-4">
+              <button class="btn btn-pal">Botón primario</button>
+              <button class="btn btn-pal-outline">Secundario</button>
+            </div>
+            <div class="row g-3">${movies.map(movieHTML).join('')}</div>
+          </div>
+        </div>
+      </section>`;
+
+    document.getElementById('palettes').innerHTML = palettes.map(paletteHTML).join('');
+
+    // Selector de tipografía
+    const buttons = document.querySelectorAll('.font-picker .btn');
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      document.documentElement.style.setProperty('--font-title', btn.dataset.title);
+      document.documentElement.style.setProperty('--font-body', btn.dataset.body);
+      buttons.forEach(b => b.classList.replace('btn-dark', 'btn-outline-dark'));
+      btn.classList.replace('btn-outline-dark', 'btn-dark');
+    }));
+  </script>
+</body>
+</html>

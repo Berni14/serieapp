@@ -1,0 +1,10 @@
+{
+  "name": "cartelera",
+  "private": true,
+  "type": "module",
+  "description": "Cartelera de películas con TMDB — HTML5, CSS3, Bootstrap y JS vanilla",
+  "scripts": {
+    "env": "node scripts/generate-env.js",
+    "test": "node --test \"tests/**/*.test.js\""
+  }
+}

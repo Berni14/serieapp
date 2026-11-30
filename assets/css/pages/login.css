@@ -1,0 +1,61 @@
+/* Login — solo estilos de esta página. Usa los tokens de global.css */
+.login-page {
+  min-height: calc(100vh - 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border-top: 3px solid var(--color-primary);
+}
+
+.login-title {
+  font-size: 3.5rem;
+  color: var(--color-primary);
+}
+
+/* Separador "o" */
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: var(--color-muted);
+  font-size: .85rem;
+}
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+/* Cuentas de prueba */
+.login-demo summary {
+  color: var(--color-muted);
+  font-size: .85rem;
+  cursor: pointer;
+}
+.login-demo summary:hover { color: var(--color-text); }
+
+.demo-fill {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  width: 100%;
+  padding: .5rem .6rem;
+  margin-top: .35rem;
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: .85rem;
+  text-align: left;
+  transition: border-color var(--transition);
+}
+.demo-fill:hover { border-color: var(--color-accent); }
+.demo-fill .role-badge { margin-left: 0; }
+.demo-fill code { color: var(--color-accent); }

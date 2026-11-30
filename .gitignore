@@ -1,4 +1,4 @@
 # Secretos
 .env
 # Generado por `npm run env` a partir de .env
-src/env.js
+src/config/env.js

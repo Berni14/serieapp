@@ -2,8 +2,8 @@
  * Plantilla: barra de navegación.
  * Recibe los enlaces que puede ver el rol actual y la sesión.
  */
-import { escapeHTML } from '../utils.js';
-import { ROLES, ROLE_LABELS } from '../config.js';
+import { escapeHTML } from '../utils/utils.js';
+import { ROLES, ROLE_LABELS } from '../config/config.js';
 
 /**
  * @param {{ links: {path,label}[], activePath: string, session: object, homePath: string }} datos

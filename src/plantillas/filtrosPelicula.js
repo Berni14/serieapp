@@ -2,7 +2,7 @@
  * Plantilla: filtros de películas.
  * Buscador, selector de orden y botones (chips) de género.
  */
-import { escapeHTML, ICONS } from '../utils.js';
+import { escapeHTML, ICONS } from '../utils/utils.js';
 
 /** Buscador y orden. Empiezan desactivados hasta que llegan las películas. */
 export function filtrosPelicula({ sortOptions }) {

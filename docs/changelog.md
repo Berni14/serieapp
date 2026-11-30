@@ -116,3 +116,8 @@ Formato: fecha · qué se hizo · archivos afectados.
 - Eliminadas la ruta `/pelicula/:id` (el detalle ya es un modal) y `TmdbModel.getMovie`, que no se usaba.
 - Tests eliminados (no se entregan) y quitado el script `npm test`. Copia de seguridad de la estructura anterior fuera del proyecto.
 - Comprobado: sintaxis de todos los archivos, que cada página de la tabla de rutas existe, plantillas con datos reales de TMDB (40 películas, 15 géneros) y login. No se ha probado en el navegador (la extensión de Chrome no estaba conectada).
+
+### Una carpeta por parte
+- Cada archivo tiene su carpeta aunque sea el único: `src/config/` (`config.js` y `env.js`), `src/rutas/rutas.js`, `src/modelo/modelo.js`, `src/controlador/controlador.js` y `src/utils/utils.js`. `app.js` se queda en `src/` como entrada.
+- Actualizados los `import`, `scripts/generate-env.js` y `.gitignore` (vuelve a `src/config/env.js`).
+- Comprobado: sintaxis, `npm run env`, que `env.js` sigue ignorado por git, páginas de la tabla de rutas, plantillas con datos reales de TMDB y login.

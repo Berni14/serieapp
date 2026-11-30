@@ -4,7 +4,7 @@
  * - Estados de la rejilla: error, sin resultados, aviso para invitados.
  * - paginaMensaje(): páginas sencillas de texto (403, 404, admin, ver más tarde).
  */
-import { escapeHTML, ICONS } from '../utils.js';
+import { escapeHTML, ICONS } from '../utils/utils.js';
 import { filtrosPelicula } from './filtrosPelicula.js';
 import { modalPelicula } from './peliculaDesplegada.js';
 

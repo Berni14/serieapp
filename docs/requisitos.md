@@ -60,7 +60,7 @@ Equivalencia de los campos que pide el enunciado:
 
 ## 3. Requisitos técnicos obligatorios
 
-> Dónde se cumplen: `src/modelo.js` y `src/controlador.js` (comentarios `// Decisión:`).
+> Dónde se cumplen: `src/modelo/modelo.js` y `src/controlador/controlador.js` (comentarios `// Decisión:`).
 > Eventos usados: `click`, `input`, `change`, `keydown` (teclado: `/` y `Escape`) y `hidden.bs.modal`.
 > Métodos de array: `filter`, `map`, `sort` (mutable, sobre una copia), `find`, `findIndex`, `some`, `includes`, `flatMap`, `reduce`, `forEach`, `join`, `slice`.
 
@@ -130,7 +130,7 @@ Ideas del enunciado: modo oscuro que se recuerda, estadísticas por género de l
 - [ ] Un único **ZIP** en la tarea de Moodle: **`apellido-nombre-seriesapp.zip`**.
 - [ ] Contiene la carpeta completa: HTML, CSS, JavaScript, imágenes propias y **`README.md`**.
 - [ ] Comprobar que la app **funciona al abrirla desde la carpeta descomprimida**.
-  - API key: resuelto. El ZIP se entrega directamente (no se descarga de GitHub) e incluye `src/env.js` con la key.
+  - API key: resuelto. El ZIP se entrega directamente (no se descarga de GitHub) e incluye `src/config/env.js` con la key.
   - Apertura: resuelto. El profesor la abrirá con **Live Server** (confirmado). Los módulos ES no funcionan con doble clic (`file://`): hay que indicarlo en el README, en "Cómo abrir y usar la aplicación".
 
 ### Contenido del README

@@ -15,7 +15,7 @@ Planteado "como si fuera un framework": arquitectura MVC propia, router propio y
 
 - HTML5, CSS3, JavaScript vanilla (módulos ES).
 - **Bootstrap** — único framework permitido.
-- API: TMDB (v3). La API key va en **`.env`** (excluido en `.gitignore`). Como el navegador no puede leer un `.env`, `npm run env` (`scripts/generate-env.js`) genera `src/env.js` (también ignorado), y `src/config.js` lo importa.
+- API: TMDB (v3). La API key va en **`.env`** (excluido en `.gitignore`). Como el navegador no puede leer un `.env`, `npm run env` (`scripts/generate-env.js`) genera `src/config/env.js` (también ignorado), y `src/config/config.js` lo importa.
   - Nota: en un front sin backend la key queda visible en el navegador. Es aceptable para un trabajo de clase, pero no conviene subirla a un repositorio público.
 - Persistencia: `localStorage` (usuarios, sesión, lista "Ver más tarde").
 - Navegación: SPA con **rutas hash** (`#/login`, `#/cartelera`…).
@@ -48,7 +48,7 @@ Autenticación simulada: usuarios guardados en `localStorage` y sesión activa e
 
 ## 4. Estructura de carpetas
 
-Estructura centralizada: MVC con rutas, pero en pocos archivos. Las vistas son **plantillas** (funciones que devuelven HTML).
+Estructura centralizada: MVC con rutas, pero en pocos archivos. Cada parte tiene su carpeta aunque sea de un solo archivo. Las vistas son **plantillas** (funciones que devuelven HTML).
 
 ```
 cartelera/
@@ -56,21 +56,26 @@ cartelera/
 ├── package.json            # Script `npm run env` (sin dependencias)
 ├── plan.md                 # Plan original del trabajo
 ├── .env / .env.example     # API key de TMDB (secreto, en .gitignore) y su plantilla
-├── .gitignore              # Ignora .env y src/env.js
+├── .gitignore              # Ignora .env y src/config/env.js
 ├── scripts/
-│   └── generate-env.js     # Lee .env y genera src/env.js (Node)
+│   └── generate-env.js     # Lee .env y genera src/config/env.js (Node)
 ├── assets/
 │   ├── css/estilos.css     # TODO el CSS: tokens, Bootstrap, componentes, login, mensajes, footer
 │   └── img/
 ├── src/
 │   ├── app.js              # Entrada: pinta el footer y arranca el router
-│   ├── env.js              # GENERADO por `npm run env` (en .gitignore)
-│   ├── config.js           # CONFIG de TMDB, ROLES y usuarios de prueba
-│   ├── rutas.js            # RUTAS: tabla de rutas, permisos por rol y router hash
-│   ├── modelo.js           # MODELO: localStorage, API de TMDB, buscar/ordenar,
+│   ├── config/
+│   │   ├── config.js       # CONFIG de TMDB, ROLES y usuarios de prueba
+│   │   └── env.js          # GENERADO por `npm run env` (en .gitignore)
+│   ├── rutas/
+│   │   └── rutas.js        # RUTAS: tabla de rutas, permisos por rol y router hash
+│   ├── modelo/
+│   │   └── modelo.js       # MODELO: localStorage, API de TMDB, buscar/ordenar,
 │   │                       #   "Ver más tarde", usuarios y sesión
-│   ├── controlador.js      # CONTROLADOR: cartelera/catálogo, login, páginas sencillas, navbar y footer
-│   ├── utils.js            # escapeHTML, formato (fechas, idioma, nota, duración) e iconos SVG
+│   ├── controlador/
+│   │   └── controlador.js  # CONTROLADOR: cartelera/catálogo, login, páginas sencillas, navbar y footer
+│   ├── utils/
+│   │   └── utils.js        # escapeHTML, formato (fechas, idioma, nota, duración) e iconos SVG
 │   └── plantillas/         # VISTAS
 │       ├── nav.js              # Barra de navegación
 │       ├── footer.js           # Pie de página (con el aviso de TMDB)
@@ -85,19 +90,19 @@ cartelera/
 Los tests no se entregan: se han quitado del proyecto.
 
 Reglas de responsabilidad:
-- **modelo.js** no toca el DOM.
+- **modelo/modelo.js** no toca el DOM.
 - **plantillas/** solo devuelven HTML: no hacen `fetch` ni leen `localStorage`.
-- **controlador.js** no contiene HTML largo; usa las plantillas.
-- **rutas.js** solo decide qué página se pinta y si el rol tiene permiso.
+- **controlador/controlador.js** no contiene HTML largo; usa las plantillas.
+- **rutas/rutas.js** solo decide qué página se pinta y si el rol tiene permiso.
 
 Norma de documentación: en cada cambio se actualizan `changelog.md` (qué se hizo), `autoria.md` (quién lo pidió o decidió: Usuario / Claude) y este archivo.
 
 ## 5. Router y rutas
 
-Flujo de cada navegación (`src/rutas.js`):
+Flujo de cada navegación (`src/rutas/rutas.js`):
 1. Lee el hash (`#/catalogo?x=1` → `/catalogo`) y busca la ruta en la tabla.
 2. Si la ruta tiene `redirect`, redirige. Si no, comprueba el permiso del rol (`canAccess`).
-3. Llama a `destroy()` de la página anterior y a `render(outlet, props)` de la nueva (las páginas están en `controlador.js`, en el objeto `paginas`).
+3. Llama a `destroy()` de la página anterior y a `render(outlet, props)` de la nueva (las páginas están en `controlador/controlador.js`, en el objeto `paginas`).
 4. Llama a `afterEach` (vuelve a pintar la navbar) y mueve el foco a `#app`.
 
 **Contrato de una página:** `{ render(outlet, props), destroy() }` (`destroy` es opcional; sirve para quitar listeners).
@@ -115,11 +120,11 @@ Flujo de cada navegación (`src/rutas.js`):
 
 Reglas de los guards: sin sesión → `/login`. Rol sin permiso → `/403`. Las redirecciones usan `location.replace` para no dejar bucles en el historial.
 
-Decisión: el admin **no** tiene "Ver más tarde", porque el plan lo define como función del rol usuario. Cambiarlo es añadir `ROLES.ADMIN` a esa ruta en `rutas.js`.
+Decisión: el admin **no** tiene "Ver más tarde", porque el plan lo define como función del rol usuario. Cambiarlo es añadir `ROLES.ADMIN` a esa ruta en `rutas/rutas.js`.
 
 La navbar se genera a partir de la tabla de rutas: muestra las rutas que tienen `nav` y permiten el rol actual. El botón dice "Cerrar sesión" (o "Iniciar sesión" si eres invitado) y borra la sesión.
 
-## 6. Cliente de TMDB (`TmdbModel` en `src/modelo.js`)
+## 6. Cliente de TMDB (`TmdbModel` en `src/modelo/modelo.js`)
 
 | Función | Qué hace |
 |---|---|
@@ -136,7 +141,7 @@ Los datos de la API están **congelados** (`Object.freeze`): para ordenar hay qu
 
 ## 7. Cartelera y catálogo
 
-Las dos páginas usan el mismo controlador, `createMovieBrowser({ list, pages, texts })` (`src/controlador.js`):
+Las dos páginas usan el mismo controlador, `createMovieBrowser({ list, pages, texts })` (`src/controlador/controlador.js`):
 
 | Página | Lista de TMDB | Páginas | Películas |
 |---|---|---|---|
@@ -156,7 +161,7 @@ Las dos páginas usan el mismo controlador, `createMovieBrowser({ list, pages, t
 ## 8. Cómo ejecutar
 
 1. Poner la API key en `.env` (`TMDB_API_KEY=...`). Si no existe, copiar `.env.example` como `.env`.
-2. `npm run env` → genera `src/env.js`. Repetirlo cada vez que cambie `.env`. Si falta la key o tiene el valor de ejemplo, el script da error y no genera nada.
+2. `npm run env` → genera `src/config/env.js`. Repetirlo cada vez que cambie `.env`. Si falta la key o tiene el valor de ejemplo, el script da error y no genera nada.
 3. Servir el proyecto con la extensión **Live Server** de VS Code (así la abrirá el profesor, confirmado). Los módulos ES **no funcionan abriendo `index.html` con doble clic** (`file://`).
 - Aviso: en una app solo de front la key acaba visible en el navegador (pestaña Red). El `.env` evita subirla al repositorio, no ocultarla a quien use la web.
 
@@ -190,6 +195,7 @@ Estudio completo en [`diseno.md`](diseno.md), con vista visual en [`paletas.html
 - [x] Detalle de película (ventana modal)
 - [x] Ruta `/pelicula/:id` eliminada (el detalle es un modal)
 - [x] Estructura centralizada: `modelo.js`, `controlador.js`, `rutas.js` y 7 plantillas. Un solo CSS. Footer nuevo. Tests quitados (no se entregan)
+- [x] Una carpeta por parte: `config/`, `rutas/`, `modelo/`, `controlador/`, `utils/` y `plantillas/`
 - [x] Model de "Ver más tarde" (`WatchlistModel`)
 - [ ] Página "Ver más tarde" (cuántas hay, puntuación media, quitar, mensaje si está vacía)
 - [ ] Panel admin decorativo

@@ -8,21 +8,21 @@
  *
  * Cada página es un objeto { render(outlet, props), destroy() } que usa el router (rutas.js).
  */
-import { ROLES, DEMO_CREDENTIALS } from './config.js';
+import { ROLES, DEMO_CREDENTIALS } from '../config/config.js';
 import {
   TmdbModel, TmdbError, WatchlistModel, SessionModel, UserModel,
   queryMovies, genreCounts, SORT_OPTIONS,
-} from './modelo.js';
-import { routes, navigate, HOME, LOGIN } from './rutas.js';
-import { nav } from './plantillas/nav.js';
-import { footer } from './plantillas/footer.js';
-import { login, loginError } from './plantillas/login.js';
-import { tarjetaPelicula, tarjetasCargando, textoGuardar } from './plantillas/tarjetaPelicula.js';
-import { peliculaDesplegada } from './plantillas/peliculaDesplegada.js';
-import { chipsGenero } from './plantillas/filtrosPelicula.js';
+} from '../modelo/modelo.js';
+import { routes, navigate, HOME, LOGIN } from '../rutas/rutas.js';
+import { nav } from '../plantillas/nav.js';
+import { footer } from '../plantillas/footer.js';
+import { login, loginError } from '../plantillas/login.js';
+import { tarjetaPelicula, tarjetasCargando, textoGuardar } from '../plantillas/tarjetaPelicula.js';
+import { peliculaDesplegada } from '../plantillas/peliculaDesplegada.js';
+import { chipsGenero } from '../plantillas/filtrosPelicula.js';
 import {
   cuerpoCartelera, textoResultados, estadoError, estadoVacio, avisoInvitado, paginaMensaje,
-} from './plantillas/cuerpoCartelera.js';
+} from '../plantillas/cuerpoCartelera.js';
 
 /* =========================================================
    1. Cartelera y catálogo

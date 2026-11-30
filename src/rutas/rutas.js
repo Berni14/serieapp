@@ -9,8 +9,8 @@
  *
  * Cada página (en controlador.js) es un objeto { render(outlet, props), destroy() }.
  */
-import { ROLES, ALL_ROLES } from './config.js';
-import { SessionModel } from './modelo.js';
+import { ROLES, ALL_ROLES } from '../config/config.js';
+import { SessionModel } from '../modelo/modelo.js';
 
 export const HOME = '/cartelera';
 export const LOGIN = '/login';

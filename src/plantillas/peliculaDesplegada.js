@@ -3,7 +3,7 @@
  * modalPelicula() es el "marco" vacío, que se pinta una vez;
  * peliculaDesplegada() es el contenido de cada película.
  */
-import { escapeHTML, formatDate, formatRating, formatRuntime, languageName } from '../utils.js';
+import { escapeHTML, formatDate, formatRating, formatRuntime, languageName } from '../utils/utils.js';
 import { poster, botonGuardar } from './tarjetaPelicula.js';
 
 export function modalPelicula() {

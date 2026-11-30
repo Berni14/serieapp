@@ -186,3 +186,5 @@ Se actualiza en cada cambio, igual que `changelog.md`.
 | Admin, 403, 404 y ver más tarde como páginas de mensaje dentro de `cuerpoCartelera` | Claude | `src/plantillas/cuerpoCartelera.js` |
 | Contenido del footer (aviso de atribución que pide TMDB) | Claude | `src/plantillas/footer.js` |
 | Quitar la ruta `/pelicula/:id` | Claude | `src/rutas.js` |
+| Cada parte en su carpeta aunque tenga un solo archivo | Usuario | `src/config/`, `src/rutas/`, `src/modelo/`, `src/controlador/`, `src/utils/` |
+| `env.js` junto a `config.js` y `app.js` en la raíz de `src/` | Claude | `src/config/env.js`, `src/app.js` |

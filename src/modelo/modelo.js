@@ -7,7 +7,7 @@
  *  4. Lista "Ver más tarde"
  *  5. Usuarios y sesión
  */
-import { CONFIG, ROLES, ALL_ROLES, DEMO_USERS } from './config.js';
+import { CONFIG, ROLES, ALL_ROLES, DEMO_USERS } from '../config/config.js';
 
 /* =========================================================
    1. localStorage seguro

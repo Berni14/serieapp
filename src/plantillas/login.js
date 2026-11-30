@@ -2,8 +2,8 @@
  * Plantilla: pantalla de login (reto personal).
  * Formulario de usuario/admin, acceso como invitado y cuentas de prueba.
  */
-import { escapeHTML } from '../utils.js';
-import { ROLE_LABELS } from '../config.js';
+import { escapeHTML } from '../utils/utils.js';
+import { ROLE_LABELS } from '../config/config.js';
 
 /** @param {{ demoCredentials: {username,password,role}[] }} datos */
 export function login({ demoCredentials = [] } = {}) {

@@ -3,7 +3,7 @@
  * También el botón "Ver más tarde", el póster y las tarjetas grises de carga,
  * que se reutilizan en peliculaDesplegada.js y cuerpoCartelera.js.
  */
-import { escapeHTML, formatRating, ICONS } from '../utils.js';
+import { escapeHTML, formatRating, ICONS } from '../utils/utils.js';
 
 /** Textos del botón según si la película está guardada. El controlador los usa para actualizarlo. */
 export function textoGuardar(saved) {

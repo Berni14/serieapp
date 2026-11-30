@@ -2,8 +2,12 @@
  * Punto de entrada de la aplicación.
  * Solo conecta las piezas: no contiene lógica propia.
  */
-import { router } from './routes/index.js';
-import { updateNavbar } from './controllers/NavbarController.js';
+import { startRouter } from './rutas.js';
+import { paginas, pintarNav, pintarFooter } from './controlador.js';
 
-router.afterEach(updateNavbar);
-router.start();
+pintarFooter();
+startRouter({
+  pages: paginas,
+  outlet: document.getElementById('app'),
+  afterEach: pintarNav,
+});

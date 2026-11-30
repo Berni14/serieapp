@@ -1,10 +1,14 @@
 /**
- * Vista de la barra de navegación. Solo genera HTML a partir de los datos recibidos.
+ * Plantilla: barra de navegación.
+ * Recibe los enlaces que puede ver el rol actual y la sesión.
  */
-import { escapeHTML } from '../../utils/dom.js';
-import { ROLES, ROLE_LABELS } from '../../config/roles.js';
+import { escapeHTML } from '../utils.js';
+import { ROLES, ROLE_LABELS } from '../config.js';
 
-export function NavbarView({ links, activePath, session, homePath }) {
+/**
+ * @param {{ links: {path,label}[], activePath: string, session: object, homePath: string }} datos
+ */
+export function nav({ links, activePath, session, homePath }) {
   const items = links
     .map(({ path, label }) => {
       const active = path === activePath;

@@ -54,6 +54,35 @@ Sensación: cálida y cercana, pero los pósters destacan menos que sobre fondo 
 
 **Recomendación:** Opción 1. Es la que mejor encaja con una cartelera, deja brillar los pósters y el dorado sirve de forma natural para las puntuaciones.
 
+## Paletas de referencia: plataformas de streaming
+
+Colores aproximados a partir de la imagen pública de cada marca (no son guías oficiales). Donde el original usa degradados, se ha elegido un color sólido. Los marcados como *derivado* no son de la marca: se han ajustado para cumplir el contraste.
+
+Contraste: ≥ 7 AAA · ≥ 4.5 AA · ≥ 3 solo texto grande o componentes · < 3 no cumple.
+
+| Rol | Netflix | Disney+ | HBO Max (morado 2020-23) | Prime Video |
+|---|---|---|---|---|
+| Fondo | `#141414` | `#040714` | `#0A0512` | `#0F171E` |
+| Superficie | `#232323` | `#1A1D29` | `#1C1130` | `#1B2530` |
+| Primario | `#E50914` | `#0063E5` | `#991EEB` | `#00A8E1` |
+| Acento | `#46D369` | `#02E7F5` | `#C9A4FF` *(derivado)* | `#FF9900` |
+| Texto | `#FFFFFF` | `#F9F9F9` | `#FFFFFF` | `#FFFFFF` |
+| Texto secundario | `#B3B3B3` | `#CACACA` | `#B7AEC9` | `#8197A4` |
+
+| Contraste | Netflix | Disney+ | HBO Max | Prime Video |
+|---|---|---|---|---|
+| Texto / fondo | 18.42 | 19.08 | 20.13 | 18.08 |
+| Secundario / fondo | 8.79 | 12.25 | 9.50 | 5.94 |
+| Acento / fondo | 9.46 | 13.15 | 9.81 | 8.44 |
+| Primario / fondo | 3.84 ⚠️ | 3.75 ⚠️ | 3.58 ⚠️ | 6.62 |
+| Blanco / primario | 4.79 | 5.36 | 5.62 | 2.73 ❌ |
+
+Conclusiones:
+- En Netflix, Disney+ y HBO Max el primario **no vale para texto normal sobre el fondo** (< 4.5). Solo vale para botones, iconos, bordes o títulos grandes.
+- En Prime Video el **blanco sobre el azul no cumple**: los botones primarios llevan texto oscuro (`#0F171E`, 6.62).
+- Todas son oscuras: confirma que en streaming el fondo oscuro deja el protagonismo a los pósters.
+- ⚠️ El enunciado exige una **identidad visual propia**. Copiar una de estas tal cual hace que la app parezca un clon. Sirven como referencia para tomar ideas (contraste de fondos, un solo color fuerte, acento para las puntuaciones), no como paleta final.
+
 ---
 
 ## Tipografías (Google Fonts)
@@ -71,7 +100,22 @@ Sensación: cálida y cercana, pero los pósters destacan menos que sobre fondo 
 
 ## Decisión
 
-- Paleta elegida: **Opción 2 — Neón retro**
-- Tipografía elegida: **Opción A — Bebas Neue (títulos) + Inter (texto)**
-- Texto sobre botones primarios: oscuro `#0B0A1A` sobre magenta (5.87:1).
-- Implementado en `assets/css/global.css`. Colores añadidos al aplicar la paleta: `--color-surface-2: #221F42` (inputs, hover) y `--color-border: #2E2A55` (bordes).
+- Paleta elegida: **Noche de estreno**, mezcla propia (sustituye a Neón retro, que fue la primera elección).
+  - **Base de Disney+:** fondo azul noche `#040714` y superficie `#1A1D29`. Un azul tan oscuro se lee como "noche" y deja que los pósters destaquen, como en las plataformas de streaming.
+  - **Acentos propios, cálidos:** coral `#FF6F59` para botones y elementos activos, y amarillo `#FFD166` para las puntuaciones y el foco. Lo cálido sobre lo frío es un contraste de complementarios (como las luces de la marquesina de un cine en la noche) y no es el color de ninguna de las plataformas (rojo de Netflix, azul de Disney+, morado de HBO Max, azul/naranja de Prime Video).
+  - Derivados: `--color-surface-2: #262A3B` (inputs, hover), `--color-border: #33384D`, `--color-primary-hover: #FF8A78` y `--color-primary-active: #E85A45`.
+
+| Rol | Color | Contraste |
+|---|---|---|
+| Fondo | `#040714` | — |
+| Superficie | `#1A1D29` | — |
+| Primario | `#FF6F59` | 7.34 sobre el fondo (AAA) |
+| Texto sobre primario | `#040714` | 7.34 (AAA) |
+| Acento | `#FFD166` | 13.93 sobre el fondo · 11.64 sobre la superficie |
+| Texto | `#EEF1FA` | 17.79 sobre el fondo · 14.86 sobre la superficie |
+| Texto secundario | `#A3AAC2` | 8.69 sobre el fondo · 7.26 sobre la superficie |
+
+Todos los pares de texto cumplen **AAA** (≥ 7). A diferencia de Netflix, Disney+ y HBO Max, aquí el primario también sirve para texto normal.
+
+- Tipografía elegida: **Opción A — Bebas Neue (títulos) + Inter (texto)**.
+- Implementado en `assets/css/global.css`. **Toda la paleta está en el bloque de tokens** (`:root`, sección 1), incluidas las versiones RGB que necesita Bootstrap y los tonos de hover y pulsado. Para cambiar la paleta de toda la app solo se editan esas líneas.

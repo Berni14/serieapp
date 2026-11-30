@@ -1,5 +1,5 @@
 /**
- * Genera src/config/env.js a partir de .env
+ * Genera src/env.js a partir de .env
  *
  * El navegador no puede leer un .env, así que este script (Node) lo convierte
  * en un módulo JS que la app sí puede importar.
@@ -12,7 +12,7 @@ import { dirname, resolve } from 'node:path';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ENV_FILE = resolve(ROOT, '.env');
-const OUT_FILE = resolve(ROOT, 'src/config/env.js');
+const OUT_FILE = resolve(ROOT, 'src/env.js');
 
 /** Variables obligatorias. Solo estas pasan a env.js. */
 export const REQUIRED = ['TMDB_API_KEY'];
@@ -80,7 +80,7 @@ function main() {
   }
 
   writeFileSync(OUT_FILE, buildModule(vars), 'utf8');
-  console.log('✔ Generado src/config/env.js');
+  console.log('✔ Generado src/env.js');
 }
 
 // Solo se ejecuta al lanzarlo directamente (no al importarlo desde los tests)

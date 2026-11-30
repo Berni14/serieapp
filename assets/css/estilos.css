@@ -1,0 +1,585 @@
+/* =========================================================
+   ESTILOS — Cartelera (todo el CSS de la app en un solo archivo)
+   Paleta: Noche de estreno · Tipografía: Bebas Neue + Inter
+   Norma: nada de degradados, solo colores sólidos.
+   Se carga DESPUÉS de bootstrap.min.css para sobrescribirlo.
+   Las fuentes se cargan con <link> en index.html.
+   Todos los colores salen de los tokens del punto 1.
+   ========================================================= */
+
+/* ---------- 1. Tokens de diseño ---------- */
+:root {
+  /* Paleta "Noche de estreno": fondo de Disney+ + acentos cálidos propios.
+     Para cambiar la paleta de TODA la app solo se tocan estas líneas
+     (las versiones -rgb son el mismo color en R, G, B: Bootstrap las necesita para las transparencias). */
+  --color-bg:             #040714;  /* Fondo general: azul noche (de Disney+) */
+  --color-bg-rgb:         4, 7, 20;
+  --color-surface:        #1A1D29;  /* Tarjetas, navbar, modales (de Disney+) */
+  --color-surface-2:      #262A3B;  /* Hover de superficies, inputs */
+  --color-border:         #33384D;  /* Bordes y separadores */
+  --color-primary:        #FF6F59;  /* Coral: botones, activos (7.34:1 sobre el fondo) */
+  --color-primary-rgb:    255, 111, 89;
+  --color-primary-hover:  #FF8A78;  /* Coral más claro al pasar el ratón */
+  --color-primary-active: #E85A45;  /* Coral más oscuro al pulsar */
+  --color-on-primary:     #040714;  /* Texto sobre primario (7.34:1) */
+  --color-accent:         #FFD166;  /* Amarillo: valoraciones, hover, foco (13.93:1) */
+  --color-accent-rgb:     255, 209, 102;
+  --color-text:           #EEF1FA;  /* Texto principal (17.79:1) */
+  --color-text-rgb:       238, 241, 250;
+  --color-muted:          #A3AAC2;  /* Texto secundario (8.69:1 fondo · 7.26:1 superficie) */
+
+  /* Tipografía */
+  --font-title: 'Bebas Neue', 'Impact', sans-serif;
+  --font-body:  'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Forma y espaciado */
+  --radius-sm: .3rem;
+  --radius:    .5rem;
+  --radius-lg: .75rem;
+  --transition: .2s ease;
+}
+
+/* ---------- 2. Mapeo a Bootstrap 5.3 ---------- */
+:root,
+[data-bs-theme="dark"] {
+  --bs-body-bg: var(--color-bg);
+  --bs-body-bg-rgb: var(--color-bg-rgb);
+  --bs-body-color: var(--color-text);
+  --bs-body-color-rgb: var(--color-text-rgb);
+  --bs-body-font-family: var(--font-body);
+  --bs-font-sans-serif: var(--font-body);
+
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: var(--color-primary-rgb);
+  --bs-info: var(--color-accent);
+  --bs-info-rgb: var(--color-accent-rgb);
+
+  --bs-secondary-color: var(--color-muted);
+  --bs-tertiary-bg: var(--color-surface);
+  --bs-border-color: var(--color-border);
+  --bs-border-radius: var(--radius);
+
+  --bs-link-color: var(--color-accent);
+  --bs-link-color-rgb: var(--color-accent-rgb);
+  --bs-link-hover-color: var(--color-primary);
+  --bs-link-hover-color-rgb: var(--color-primary-rgb);
+
+  --bs-heading-color: var(--color-text);
+  --bs-emphasis-color: var(--color-text);
+  --bs-focus-ring-color: rgba(var(--color-accent-rgb), .4);
+}
+
+/* ---------- 3. Base ---------- */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, .font-title, .navbar-brand {
+  font-family: var(--font-title);
+  font-weight: 400;          /* Bebas Neue solo tiene un peso */
+  letter-spacing: .03em;
+}
+
+.text-muted-app { color: var(--color-muted) !important; }
+.text-accent    { color: var(--color-accent) !important; }
+.bg-surface     { background-color: var(--color-surface) !important; }
+
+::selection { background: var(--color-primary); color: var(--color-on-primary); }
+
+/* ---------- 4. Componentes Bootstrap ---------- */
+.btn-primary {
+  --bs-btn-color: var(--color-on-primary);
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-on-primary);
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+  --bs-btn-active-color: var(--color-on-primary);
+  --bs-btn-active-bg: var(--color-primary-active);
+  --bs-btn-active-border-color: var(--color-primary-active);
+  --bs-btn-disabled-color: var(--color-on-primary);
+  --bs-btn-disabled-bg: var(--color-primary);
+  --bs-btn-disabled-border-color: var(--color-primary);
+  font-weight: 600;
+}
+
+.btn-outline-light {
+  --bs-btn-color: var(--color-text);
+  --bs-btn-border-color: var(--color-border);
+  --bs-btn-hover-color: var(--color-accent);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: var(--color-accent);
+  --bs-btn-active-color: var(--color-bg);
+  --bs-btn-active-bg: var(--color-accent);
+  --bs-btn-active-border-color: var(--color-accent);
+}
+
+.navbar {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.navbar-brand { color: var(--color-primary) !important; font-size: 1.75rem; }
+.navbar .nav-link { color: var(--color-muted); transition: color var(--transition); }
+.navbar .nav-link:hover { color: var(--color-text); }
+.navbar .nav-link.active {
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.card {
+  --bs-card-bg: var(--color-surface);
+  --bs-card-border-color: var(--color-border);
+  --bs-card-color: var(--color-text);
+  --bs-card-border-radius: var(--radius);
+}
+
+.form-control,
+.form-select {
+  background-color: var(--color-surface-2);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+.form-control::placeholder { color: var(--color-muted); }
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--color-surface-2);
+  border-color: var(--color-accent);
+  color: var(--color-text);
+  box-shadow: 0 0 0 .2rem rgba(var(--color-accent-rgb), .25);
+}
+
+.modal-content {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+/* ---------- 5. Componentes propios reutilizables ---------- */
+/* Etiqueta de puntuación (★ 7.8) */
+.rating-badge {
+  display: inline-block;
+  background-color: var(--color-bg);
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: .8rem;
+  padding: .15rem .45rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Etiqueta de rol en la navbar */
+.role-badge {
+  display: inline-block;
+  margin-left: .35rem;
+  padding: .1rem .5rem;
+  border-radius: var(--radius-sm);
+  font-size: .7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  border: 1px solid currentColor;
+}
+.role-guest { color: var(--color-muted); }
+.role-user  { color: var(--color-accent); }
+.role-admin { color: var(--color-primary); }
+
+/* Foco visible para navegación con teclado */
+#app:focus { outline: none; }
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+
+/* =========================================================
+   COMPONENTES DE PELÍCULAS
+   Cabecera de página, filtros, tarjetas, carga, estados y modal.
+   ========================================================= */
+
+/* ---------- Cabecera de página ---------- */
+.page-header {
+  border-left: 4px solid var(--color-primary);
+  padding-left: 1rem;
+  margin-bottom: 1.75rem;
+}
+.page-eyebrow {
+  margin: 0 0 .25rem;
+  color: var(--color-accent);
+  font-size: .8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.page-title {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  line-height: .95;
+}
+.page-subtitle {
+  margin: .5rem 0 0;
+  max-width: 42rem;
+  color: var(--color-muted);
+}
+
+/* ---------- Barra de herramientas ---------- */
+.browser-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+.search-field {
+  position: relative;
+  flex: 1 1 16rem;
+}
+.search-field svg {
+  position: absolute;
+  top: 50%;
+  left: .85rem;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--color-muted);
+  stroke-width: 2;
+  pointer-events: none;
+}
+.search-field .form-control { padding-inline: 2.6rem; }
+.search-field kbd {
+  position: absolute;
+  top: 50%;
+  right: .65rem;
+  transform: translateY(-50%);
+  padding: .05rem .4rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: .75rem;
+}
+.search-field .form-control:focus ~ kbd { display: none; }
+.browser-toolbar .form-select { flex: 0 1 13rem; }
+
+/* ---------- Chips de género ---------- */
+.genre-chips {
+  display: flex;
+  gap: .5rem;
+  margin-bottom: 1rem;
+  padding-bottom: .4rem;
+  overflow-x: auto;              /* en móvil se desplazan en horizontal */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+.genre-chips:empty { display: none; }
+.chip {
+  flex: 0 0 auto;
+  padding: .35rem .9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: .85rem;
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+}
+.chip:hover { color: var(--color-text); border-color: var(--color-muted); }
+.chip.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+}
+.chip-count { margin-left: .2rem; font-size: .75rem; opacity: .75; }
+
+.results-count {
+  margin-bottom: .75rem;
+  color: var(--color-muted);
+  font-size: .875rem;
+}
+
+/* Aviso propio (invitado) */
+.alert-app {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  color: var(--color-text);
+}
+
+/* ---------- Tarjeta de película ---------- */
+.movie-card {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.movie-card:hover,
+.movie-card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--color-primary);
+  box-shadow: 0 .75rem 1.5rem rgba(var(--color-bg-rgb), .8);
+}
+.movie-card-poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background-color: var(--color-surface-2);
+}
+.movie-card-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.poster-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 1rem;
+  background-color: var(--color-surface-2);
+  color: var(--color-muted);
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  text-align: center;
+}
+.movie-card-rating {
+  position: absolute;
+  bottom: .5rem;
+  left: .5rem;
+}
+.movie-card-body { padding: .7rem .75rem .8rem; }
+.movie-card-title {
+  margin: 0 0 .2rem;
+  font-family: var(--font-body);   /* Inter: los títulos largos se leen mejor que en Bebas Neue */
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+/* El título es un botón para poder abrir el detalle con el teclado (Tab + Enter) */
+.movie-card-open {
+  all: unset;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  cursor: pointer;
+}
+.movie-card-open:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.movie-card-meta {
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: .8rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Botón "Ver más tarde" ---------- */
+.btn-save {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .45rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: .875rem;
+  font-weight: 600;
+  transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+}
+.btn-save svg { fill: none; stroke: currentColor; stroke-width: 2; }
+.btn-save:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.btn-save.is-saved {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg);
+}
+.btn-save.is-saved svg { fill: currentColor; }
+
+/* Versión icono, sobre el póster */
+.movie-card .btn-save {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  padding: .45rem;
+  border-color: transparent;
+  background-color: rgba(var(--color-bg-rgb), .8);
+}
+.movie-card .btn-save.is-saved { background-color: var(--color-accent); }
+
+/* ---------- Carga (esqueleto) ---------- */
+.movie-card-skeleton { cursor: default; }
+.movie-card-skeleton:hover { transform: none; border-color: var(--color-border); box-shadow: none; }
+.skeleton {
+  background-color: var(--color-surface-2);
+  border-radius: var(--radius-sm);
+  animation: skeleton-pulse 1s ease-in-out infinite alternate;
+}
+.skeleton-poster { aspect-ratio: 2 / 3; border-radius: 0; }
+.skeleton-line { height: .8rem; margin: .8rem .75rem 0; }
+.skeleton-line.short { width: 45%; margin-bottom: .9rem; }
+@keyframes skeleton-pulse {
+  from { opacity: .45; }
+  to   { opacity: 1; }
+}
+
+/* ---------- Estados: error y sin resultados ---------- */
+.state-box {
+  padding: 3rem 1.25rem;
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+.state-box svg { fill: none; stroke: var(--color-primary); stroke-width: 1.5; margin-bottom: .75rem; }
+.state-box-title { font-size: 1.9rem; }
+
+/* ---------- Modal de detalle ---------- */
+.modal-backdrop { --bs-backdrop-bg: var(--color-bg); --bs-backdrop-opacity: .85; }
+.modal-content { border-top: 4px solid var(--color-primary); }
+.modal-header { border-bottom-color: var(--color-border); }
+.movie-detail-title { font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1; }
+.movie-detail-poster {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.movie-detail-score { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.movie-detail-rating { padding: .3rem .65rem; font-size: 1rem; }
+.genre-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.genre-tags li {
+  padding: .15rem .7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-size: .8rem;
+}
+.movie-detail-overview { line-height: 1.65; }
+.movie-detail-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .3rem 1rem;
+  margin-bottom: 1.25rem;
+  font-size: .9rem;
+}
+.movie-detail-facts dt { color: var(--color-muted); font-weight: 500; }
+.movie-detail-facts dd { margin: 0; }
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .movie-card,
+  .skeleton { transition: none; animation: none; }
+  .movie-card:hover,
+  .movie-card:focus-within { transform: none; }
+}
+
+
+/* =========================================================
+   LOGIN
+   ========================================================= */
+.login-page {
+  min-height: calc(100vh - 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border-top: 3px solid var(--color-primary);
+}
+
+.login-title {
+  font-size: 3.5rem;
+  color: var(--color-primary);
+}
+
+/* Separador "o" */
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: var(--color-muted);
+  font-size: .85rem;
+}
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+/* Cuentas de prueba */
+.login-demo summary {
+  color: var(--color-muted);
+  font-size: .85rem;
+  cursor: pointer;
+}
+.login-demo summary:hover { color: var(--color-text); }
+
+.demo-fill {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  width: 100%;
+  padding: .5rem .6rem;
+  margin-top: .35rem;
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: .85rem;
+  text-align: left;
+  transition: border-color var(--transition);
+}
+.demo-fill:hover { border-color: var(--color-accent); }
+.demo-fill .role-badge { margin-left: 0; }
+.demo-fill code { color: var(--color-accent); }
+
+
+/* =========================================================
+   PÁGINAS DE MENSAJE (403, 404, admin, ver más tarde)
+   ========================================================= */
+.message-page { padding: 3rem 0; }
+.error-code {
+  font-family: var(--font-title);
+  font-size: 7rem;
+  line-height: 1;
+  color: var(--color-primary);
+  margin-bottom: .5rem;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.app-footer {
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-muted);
+  font-size: .875rem;
+}
+.app-footer-brand {
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  letter-spacing: .04em;
+  color: var(--color-primary);
+}

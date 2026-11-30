@@ -23,6 +23,12 @@
     .palette-1 { --bg:#0F0F14; --surface:#1A1A23; --primary:#C1272D; --on-primary:#FFFFFF; --accent:#E0B04B; --text:#F2F2F2; --muted:#9A9AA8; }
     .palette-2 { --bg:#0B0A1A; --surface:#17152E; --primary:#FF3D8B; --on-primary:#0B0A1A; --accent:#2DE2E6; --text:#EDEBFF; --muted:#A9A6C9; }
     .palette-3 { --bg:#FFF8EE; --surface:#FFFFFF; --primary:#B3202A; --on-primary:#FFFFFF; --accent:#1F3A5F; --text:#1E1E1E; --muted:#5C5C5C; }
+    /* Referencias de plataformas de streaming (aproximadas, en colores sólidos) */
+    .palette-4 { --bg:#141414; --surface:#232323; --primary:#E50914; --on-primary:#FFFFFF; --accent:#46D369; --text:#FFFFFF; --muted:#B3B3B3; }
+    .palette-5 { --bg:#040714; --surface:#1A1D29; --primary:#0063E5; --on-primary:#FFFFFF; --accent:#02E7F5; --text:#F9F9F9; --muted:#CACACA; }
+    .palette-6 { --bg:#0A0512; --surface:#1C1130; --primary:#991EEB; --on-primary:#FFFFFF; --accent:#C9A4FF; --text:#FFFFFF; --muted:#B7AEC9; }
+    .palette-8 { --bg:#040714; --surface:#1A1D29; --primary:#FF6F59; --on-primary:#040714; --accent:#FFD166; --text:#EEF1FA; --muted:#A3AAC2; }
+    .palette-7 { --bg:#0F171E; --surface:#1B2530; --primary:#00A8E1; --on-primary:#0F171E; --accent:#FF9900; --text:#FFFFFF; --muted:#8197A4; }
 
     /* ---------- Muestras ---------- */
     .swatch { border-radius: .5rem; overflow: hidden; border: 1px solid #0001; background: #fff; height: 100%; }
@@ -59,7 +65,7 @@
   <header class="study-header py-4 mb-4">
     <div class="container">
       <h1 class="h3 mb-1">Estudio de paletas — Cartelera</h1>
-      <p class="text-secondary mb-3">Tres opciones de color con muestras, contraste WCAG y una vista previa de la app. Cambia la tipografía para verla aplicada a todas.</p>
+      <p class="text-secondary mb-3">La paleta elegida, tres opciones propias y cuatro paletas de referencia (Netflix, Disney+, HBO Max, Prime Video) con muestras, contraste WCAG y una vista previa de la app. Cambia la tipografía para verla aplicada a todas.</p>
       <div class="font-picker d-flex flex-wrap gap-2" role="group" aria-label="Tipografía">
         <button class="btn btn-dark" data-title="'Bebas Neue', sans-serif" data-body="'Inter', sans-serif">A · Bebas Neue + Inter</button>
         <button class="btn btn-outline-dark" data-title="'Oswald', sans-serif" data-body="'Roboto', sans-serif">B · Oswald + Roboto</button>
@@ -112,6 +118,71 @@
         ],
         contrast: [['Texto / fondo', 15.81], ['Secundario / fondo', 6.34], ['Primario / fondo', 6.31], ['Blanco / primario', 6.65], ['Acento / fondo', 10.89]],
       },
+      {
+        id: 4, name: 'Netflix', tag: 'Referencia',
+        desc: 'Negro casi puro y rojo intenso. Muy reconocible: copiarla tal cual hace que la app parezca un clon de Netflix.',
+        colors: [
+          ['Fondo', '#141414', 'Fondo general'],
+          ['Superficie', '#232323', 'Tarjetas, navbar'],
+          ['Primario', '#E50914', 'Logo, botones (rojo Netflix)'],
+          ['Acento', '#46D369', 'Valoraciones ("% de coincidencia")'],
+          ['Texto', '#FFFFFF', 'Texto principal'],
+          ['Texto secundario', '#B3B3B3', 'Metadatos'],
+        ],
+        contrast: [['Texto / fondo', 18.42], ['Secundario / fondo', 8.79], ['Acento / fondo', 9.46], ['Blanco / primario', 4.79], ['Primario / fondo', 3.84]],
+      },
+      {
+        id: 5, name: 'Disney+', tag: 'Referencia',
+        desc: 'Azul noche muy oscuro con azul eléctrico. En el original hay degradados; aquí, solo colores sólidos.',
+        colors: [
+          ['Fondo', '#040714', 'Fondo general (azul noche)'],
+          ['Superficie', '#1A1D29', 'Tarjetas, navbar'],
+          ['Primario', '#0063E5', 'Botones (azul Disney+)'],
+          ['Acento', '#02E7F5', 'Brillo turquesa, hover'],
+          ['Texto', '#F9F9F9', 'Texto principal'],
+          ['Texto secundario', '#CACACA', 'Metadatos'],
+        ],
+        contrast: [['Texto / fondo', 19.08], ['Secundario / fondo', 12.25], ['Acento / fondo', 13.15], ['Blanco / primario', 5.36], ['Primario / fondo', 3.75]],
+      },
+      {
+        id: 6, name: 'HBO Max', tag: 'Referencia',
+        desc: 'Identidad morada de HBO Max (2020-2023). El acento lavanda está derivado para que se lea sobre el fondo.',
+        colors: [
+          ['Fondo', '#0A0512', 'Fondo general'],
+          ['Superficie', '#1C1130', 'Tarjetas, navbar'],
+          ['Primario', '#991EEB', 'Botones (morado HBO Max)'],
+          ['Acento', '#C9A4FF', 'Valoraciones, hover (derivado)'],
+          ['Texto', '#FFFFFF', 'Texto principal'],
+          ['Texto secundario', '#B7AEC9', 'Metadatos'],
+        ],
+        contrast: [['Texto / fondo', 20.13], ['Secundario / fondo', 9.5], ['Acento / fondo', 9.81], ['Blanco / primario', 5.62], ['Primario / fondo', 3.58]],
+      },
+      {
+        id: 7, name: 'Prime Video', tag: 'Referencia',
+        desc: 'Azul pizarra con azul cielo y el naranja de Amazon. El blanco sobre el azul no llega a AA: los botones van con texto oscuro.',
+        colors: [
+          ['Fondo', '#0F171E', 'Fondo general (azul pizarra)'],
+          ['Superficie', '#1B2530', 'Tarjetas, navbar'],
+          ['Primario', '#00A8E1', 'Botones (azul Prime Video)'],
+          ['Acento', '#FF9900', 'Valoraciones (naranja Amazon)'],
+          ['Texto', '#FFFFFF', 'Texto principal'],
+          ['Texto secundario', '#8197A4', 'Metadatos'],
+        ],
+        contrast: [['Texto / fondo', 18.08], ['Secundario / fondo', 5.94], ['Acento / fondo', 8.44], ['Primario / fondo', 6.62], ['Fondo / primario', 6.62]],
+      },
+      {
+        id: 8, name: 'Noche de estreno', tag: 'Elegida',
+        desc: 'Mezcla propia: el fondo azul noche de Disney+ con acentos cálidos (coral y amarillo), como las luces de un cine en la noche.',
+        colors: [
+          ['Fondo', '#040714', 'Fondo general (de Disney+)'],
+          ['Superficie', '#1A1D29', 'Tarjetas, navbar (de Disney+)'],
+          ['Primario', '#FF6F59', 'Botones, activos (coral, propio)'],
+          ['Acento', '#FFD166', 'Valoraciones, foco (amarillo, propio)'],
+          ['Texto', '#EEF1FA', 'Texto principal'],
+          ['Texto secundario', '#A3AAC2', 'Metadatos'],
+        ],
+        contrast: [['Texto / fondo', 17.79], ['Secundario / fondo', 8.69], ['Secundario / superficie', 7.26], ['Primario / fondo', 7.34], ['Acento / fondo', 13.93], ['Fondo / primario', 7.34]],
+      },
     ];
 
     const movies = [
@@ -132,10 +203,17 @@
         </div>
       </div>`;
 
-    const contrastHTML = ([label, ratio]) => `
-      <span class="badge ${ratio >= 7 ? 'text-bg-success' : 'text-bg-primary'} me-1 mb-1">
-        ${label}: ${ratio.toFixed(2)} · ${ratio >= 7 ? 'AAA' : 'AA'}
-      </span>`;
+    // ≥ 7 AAA · ≥ 4.5 AA · ≥ 3 solo texto grande o componentes · < 3 no cumple
+    const contrastLevel = (ratio) =>
+      ratio >= 7 ? ['text-bg-success', 'AAA']
+      : ratio >= 4.5 ? ['text-bg-primary', 'AA']
+      : ratio >= 3 ? ['text-bg-warning', 'solo texto grande']
+      : ['text-bg-danger', 'no cumple'];
+
+    const contrastHTML = ([label, ratio]) => {
+      const [cls, level] = contrastLevel(ratio);
+      return `<span class="badge ${cls} me-1 mb-1">${label}: ${ratio.toFixed(2)} · ${level}</span>`;
+    };
 
     const movieHTML = ([title, meta, rating], i) => `
       <div class="col-6 col-md-3">
@@ -180,7 +258,8 @@
         </div>
       </section>`;
 
-    document.getElementById('palettes').innerHTML = palettes.map(paletteHTML).join('');
+    // La elegida sale la primera
+    document.getElementById('palettes').innerHTML = [...palettes].sort((a, b) => (b.tag === 'Elegida') - (a.tag === 'Elegida')).map(paletteHTML).join('');
 
     // Selector de tipografía
     const buttons = document.querySelectorAll('.font-picker .btn');

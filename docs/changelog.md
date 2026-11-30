@@ -62,3 +62,57 @@ Formato: fecha · qué se hizo · archivos afectados.
 ### Subida a GitHub
 - Inicializado el repositorio git (rama `main`) y subido a https://github.com/Berni14/serieapp
 - Comprobado antes del commit que `.env` y `src/config/env.js` quedan fuera y que la API key no aparece en ningún archivo.
+
+### Requisitos del enunciado
+- Creado `docs/requisitos.md`: checklist con todas las restricciones del enunciado oficial (pantallas, requisitos técnicos, reto personal, uso de IA, entrega, README, defensa y criterios de evaluación).
+- Recoge las adaptaciones acordadas: TMDB en lugar de TVMaze (aprobado por el profesor) y el login con roles como reto personal. Incluye la equivalencia de campos entre TVMaze y TMDB.
+- La entrega es un ZIP con `env.js` incluido, así que la API key no da problemas. Queda pendiente que la app funcione al abrirla desde el ZIP descomprimido: los módulos ES no cargan con `file://`.
+
+### Apertura con Live Server
+- Confirmado con el profesor: abrirá la app con Live Server. Los módulos ES se mantienen. Actualizado `docs/requisitos.md`.
+
+### Cliente de TMDB
+- Regenerado `src/config/env.js` con `npm run env` (faltaba en la carpeta).
+- `src/models/TmdbModel.js`:
+  - `request` (privada): `fetch` + `async/await`, comprueba `response.ok`, añade la key y el idioma con `URL.searchParams` y lanza `TmdbError` con mensajes para el usuario (401, 404, 429, 5xx, sin conexión). Deja pasar `AbortError` para poder cancelar peticiones.
+  - `toMovie`: convierte cada película al formato de la app (`id`, `title`, `genres`, `rating`, `poster`, `overview`, `releaseDate`, `year`, `language`, `runtime`…) y la congela con `Object.freeze`.
+  - `TmdbModel.getGenres()` (con caché), `getList(list, { pages })` (varias páginas a la vez con `Promise.all`, sin duplicados, lista congelada) y `getMovie(id)`.
+  - Comentarios `// Decisión:` en cada elección.
+- `tests/tmdb.test.js`: 17 tests con `fetch` simulado. Total: 58 tests, todos pasan.
+- Comprobado contra la API real: now_playing (20), popular ×3 (60), detalle de la película 550 y error 404.
+
+### Paletas de referencia de streaming
+- `docs/diseno.md`: nueva sección con las paletas aproximadas de Netflix, Disney+, HBO Max y Prime Video (solo colores sólidos), sus contrastes WCAG y las conclusiones.
+- `docs/paletas.html`: añadidas como opciones 4-7, con su vista previa. Las insignias de contraste ahora distinguen AAA, AA, "solo texto grande" y "no cumple".
+
+### Paleta nueva: Noche de estreno
+- Paleta mezcla: fondo `#040714` y superficie `#1A1D29` de Disney+, coral `#FF6F59` (primario) y amarillo `#FFD166` (acento) propios. Texto `#EEF1FA`, secundario `#A3AAC2`. Todos los textos AAA.
+- `assets/css/global.css`: tokens nuevos. Añadidos `--color-bg-rgb`, `--color-primary-rgb`, `--color-accent-rgb`, `--color-text-rgb`, `--color-primary-hover` y `--color-primary-active`. El mapeo a Bootstrap, los botones y el foco ya no tienen colores escritos a mano: **toda la paleta se cambia desde el bloque de tokens**.
+- `docs/paletas.html`: añadida como opción 8 ("Elegida"), que sale la primera.
+- `docs/diseno.md` (decisión y justificación) y `docs/contexto.md` actualizados.
+
+### Cartelera y catálogo
+- `src/controllers/MovieBrowserController.js`: controlador reutilizable `createMovieBrowser({ list, pages, view })`. Estado propio, repintado a partir del estado, carga con esqueleto, error con "Reintentar", cancelación con `AbortController`, búsqueda en vivo, chips de género, orden, modal de detalle, guardar en "Ver más tarde", aviso para invitados y atajos de teclado (`/` y `Escape`).
+- `CarteleraController` (`now_playing`, 2 páginas) y `CatalogoController` (`popular`, 5 páginas) solo lo configuran.
+- `src/models/movieList.js`: `queryMovies` (búsqueda sin tildes, género y 4 criterios de orden, sin tocar la lista original), `genreCounts` y `SORT_OPTIONS`.
+- `src/models/WatchlistModel.js`: lista "Ver más tarde" por usuario en localStorage (`getAll`, `has`, `add`, `remove`, `toggle`).
+- `src/utils/format.js`: fechas, idiomas, notas y duración en español.
+- Vistas: `icons.js`, `MovieCardView.js` (tarjeta, botón guardar, esqueleto), `MovieDetailView.js` (modal), `MovieBrowserView.js` (página, chips, estados de error, sin resultados y aviso para invitados). `CarteleraView` y `CatalogoView` solo ponen los textos.
+- `assets/css/components/movies.css` (enlazado en `index.html`): estilos compartidos de tarjetas, chips, buscador, carga, estados y modal.
+- Comentarios `// Decisión:` en cada requisito (filter, sort mutable, reduce, spread, data-id, classList, delegación, stopPropagation, evento input, estado, errores visibles).
+- `tests/movies.test.js`: 20 tests. Total: 78 tests, todos pasan.
+- `docs/requisitos.md`: marcados los 30 requisitos cumplidos.
+- No se ha probado en el navegador (la extensión de Chrome no estaba conectada). Comprobado: sintaxis, imports y HTML generado con datos reales de TMDB.
+
+### Estructura centralizada
+- De unos 50 archivos a 15 JS + 1 CSS. Sigue siendo MVC con rutas:
+  - `src/modelo.js`: une `TmdbModel`, `movieList`, `WatchlistModel`, `UserModel`, `SessionModel`, `storage` y `sha256`.
+  - `src/controlador.js`: une los controladores de cartelera/catálogo, login, ver más tarde, admin, error y navbar. Exporta `paginas`, `pintarNav` y `pintarFooter`.
+  - `src/rutas.js`: une la tabla de rutas, los guards y el router. Sin imports dinámicos ni CSS por página.
+  - `src/config.js`: une `config`, `roles` y `demoUsers`. `env.js` pasa a `src/env.js` (actualizados `scripts/generate-env.js` y `.gitignore`).
+  - `src/utils.js`: une `escapeHTML`, los formatos y los iconos.
+- Las vistas son ahora 7 plantillas en `src/plantillas/`: `nav`, `footer` (nuevo, con el aviso de atribución de TMDB), `login`, `tarjetaPelicula`, `peliculaDesplegada`, `filtrosPelicula` y `cuerpoCartelera` (que también genera las páginas de mensaje: 403, 404, admin y ver más tarde).
+- `assets/css/estilos.css`: un único CSS (global + componentes + login + mensajes + footer). `index.html` enlaza solo este y tiene un `<footer id="app-footer">`.
+- Eliminadas la ruta `/pelicula/:id` (el detalle ya es un modal) y `TmdbModel.getMovie`, que no se usaba.
+- Tests eliminados (no se entregan) y quitado el script `npm test`. Copia de seguridad de la estructura anterior fuera del proyecto.
+- Comprobado: sintaxis de todos los archivos, que cada página de la tabla de rutas existe, plantillas con datos reales de TMDB (40 películas, 15 géneros) y login. No se ha probado en el navegador (la extensión de Chrome no estaba conectada).

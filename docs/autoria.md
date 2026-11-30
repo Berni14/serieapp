@@ -119,3 +119,70 @@ Se actualiza en cada cambio, igual que `changelog.md`.
 |---|---|---|
 | Subir el proyecto al repositorio `Berni14/serieapp` | Usuario | — |
 | Rama `main`, un único commit inicial, comprobación de que la API key no se sube | Claude | `.gitignore` |
+
+### Requisitos del enunciado
+
+| Cambio | Autor | Archivos |
+|---|---|---|
+| Usar TMDB en lugar de TVMaze (hablado con el profesor) | Usuario | — |
+| El login con roles pasa a ser el reto personal | Usuario | — |
+| Crear un .md con las restricciones del enunciado | Usuario | `docs/requisitos.md` |
+| Formato de checklist, equivalencia de campos TVMaze → TMDB y aviso sobre abrir la app desde el ZIP | Claude | `docs/requisitos.md` |
+
+### Apertura con Live Server
+
+| Cambio | Autor | Archivos |
+|---|---|---|
+| La app se abrirá con Live Server (confirmado con el profesor) | Usuario | `docs/requisitos.md` |
+
+### Cliente de TMDB
+
+| Cambio | Autor | Archivos |
+|---|---|---|
+| Hacer el cliente de TMDB como siguiente paso | Usuario | `src/models/TmdbModel.js` |
+| Regenerar `env.js`, que faltaba | Claude | `src/config/env.js` |
+| Diseño del cliente: `request` con `TmdbError` y mensajes para el usuario, `toMovie`, caché de géneros, `getList` con varias páginas en paralelo y sin duplicados, `getMovie` | Claude | `src/models/TmdbModel.js` |
+| Congelar los datos de la API con `Object.freeze` (requisito "los datos de la API nunca se modifican") | Claude | `src/models/TmdbModel.js` |
+| Comentarios `// Decisión:` en el cliente | Claude | `src/models/TmdbModel.js` |
+| 17 tests del cliente con `fetch` simulado | Claude | `tests/tmdb.test.js` |
+
+### Paletas de referencia de streaming
+
+| Cambio | Autor | Archivos |
+|---|---|---|
+| Cambiar la paleta. Sacar las paletas de Disney+, Netflix, HBO y Prime Video | Usuario | `docs/diseno.md`, `docs/paletas.html` |
+| Valores de cada paleta (en sólidos), acento derivado para HBO Max, texto oscuro en los botones de Prime Video y cálculo de contrastes | Claude | `docs/diseno.md`, `docs/paletas.html` |
+| Niveles de contraste "solo texto grande" y "no cumple" en la página de paletas | Claude | `docs/paletas.html` |
+
+### Paleta nueva: Noche de estreno
+
+| Cambio | Autor | Archivos |
+|---|---|---|
+| Mezclar el fondo de Disney+ con un acento propio | Usuario | `assets/css/global.css` |
+| Elegir coral `#FF6F59` + amarillo `#FFD166` como acentos, los tonos derivados y el nombre "Noche de estreno" | Claude | `assets/css/global.css`, `docs/diseno.md` |
+| Pasar los RGB y los tonos de hover y pulsado al bloque de tokens (paleta en un único sitio) | Claude | `assets/css/global.css` |
+| Añadir la paleta a la página de estudio | Claude | `docs/paletas.html` |
+
+### Cartelera y catálogo
+
+| Cambio | Autor | Archivos |
+|---|---|---|
+| Hacer la cartelera y el catálogo | Usuario | — |
+| Un controlador reutilizable para las dos páginas (cartelera = `now_playing` ×2, catálogo = `popular` ×5) | Claude | `src/controllers/MovieBrowserController.js`, `CarteleraController.js`, `CatalogoController.js` |
+| Búsqueda sin tildes, chips de género con su total y 4 criterios de orden | Claude | `src/models/movieList.js` |
+| Model "Ver más tarde" con una lista por usuario | Claude | `src/models/WatchlistModel.js` |
+| Detalle en ventana modal (requisito del enunciado), con el foco devuelto a la tarjeta al cerrar | Claude | `src/views/components/MovieDetailView.js` |
+| Invitado: ve el botón de guardar y recibe un aviso para iniciar sesión. Admin: no lo ve | Claude | `src/controllers/MovieBrowserController.js` |
+| Atajos de teclado `/` y `Escape` (requisito de evento de teclado) | Claude | `src/controllers/MovieBrowserController.js` |
+| `stopPropagation` en la rejilla para que guardar no abra el modal | Claude | `src/controllers/MovieBrowserController.js` |
+| Diseño de tarjetas, chips, esqueleto de carga, estados y modal | Claude | `assets/css/components/movies.css` |
+| CSS de componentes compartido en `assets/css/components/` | Claude | `assets/css/components/movies.css`, `index.html` |
+| Formato de fechas, idioma, nota y duración | Claude | `src/utils/format.js` |
+| 20 tests | Claude | `tests/movies.test.js` |
+| Centralizar el proyecto: MVC con rutas en pocos archivos; las vistas son las plantillas `tarjetaPelicula`, `peliculaDesplegada`, `nav`, `footer`, `filtrosPelicula` y `cuerpoCartelera` | Usuario | — |
+| Plantilla `login.js` aparte, un solo `modelo.js` y un solo `controlador.js` (elegido entre opciones) | Usuario | `src/plantillas/login.js`, `src/modelo.js`, `src/controlador.js` |
+| No entregar los tests | Usuario | `tests/` eliminado |
+| Reparto del código en los archivos nuevos, `config.js` y `utils.js`, un solo `estilos.css` | Claude | `src/`, `assets/css/estilos.css`, `index.html` |
+| Admin, 403, 404 y ver más tarde como páginas de mensaje dentro de `cuerpoCartelera` | Claude | `src/plantillas/cuerpoCartelera.js` |
+| Contenido del footer (aviso de atribución que pide TMDB) | Claude | `src/plantillas/footer.js` |
+| Quitar la ruta `/pelicula/:id` | Claude | `src/rutas.js` |

@@ -1,11 +1,12 @@
 /**
- * Vista del login: formulario de usuario/admin, acceso como invitado y credenciales de prueba.
- * Solo genera HTML; el controlador gestiona los eventos y los estados.
+ * Plantilla: pantalla de login (reto personal).
+ * Formulario de usuario/admin, acceso como invitado y cuentas de prueba.
  */
-import { escapeHTML } from '../utils/dom.js';
-import { ROLE_LABELS } from '../config/roles.js';
+import { escapeHTML } from '../utils.js';
+import { ROLE_LABELS } from '../config.js';
 
-export function LoginView({ demoCredentials = [] } = {}) {
+/** @param {{ demoCredentials: {username,password,role}[] }} datos */
+export function login({ demoCredentials = [] } = {}) {
   const demos = demoCredentials
     .map(({ username, password, role }) => `
       <li>
@@ -68,7 +69,7 @@ export function LoginView({ demoCredentials = [] } = {}) {
     </section>`;
 }
 
-/** HTML del aviso de error. */
-export function LoginErrorView(message) {
+/** Aviso de error del formulario. */
+export function loginError(message) {
   return `<div class="alert alert-danger py-2" role="alert">${escapeHTML(message)}</div>`;
 }

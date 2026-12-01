@@ -47,7 +47,7 @@ Equivalencia de los campos que pide el enunciado:
 - [x] Desde el modal se puede marcar o desmarcar como favorita.
 
 ### Favoritos (`favoritos.html`)
-> En la app es la página **Ver más tarde** (`#/ver-mas-tarde`, solo rol usuario).
+> En la app es la página **Ver más tarde** (`paginas/favoritos.html`, solo rol usuario).
 - [x] Veo mis favoritas y puedo **quitar** cualquiera.
 - [x] Veo **cuántas** favoritas tengo y su **puntuación media**.
 - [x] Si no tengo ninguna, un **mensaje que invita a añadir** alguna.
@@ -57,12 +57,12 @@ Equivalencia de los campos que pide el enunciado:
 - [x] Al **recargar o cambiar de pantalla**, los favoritos siguen ahí.
 - [ ] Diseño adaptado a **móvil, tableta y escritorio**.
 
-> El enunciado nombra `index.html` y `favoritos.html`, pero dice "cómo lo resolvés es decisión tuya". Nuestra SPA con rutas hash debe justificarse en el README.
+> El enunciado nombra `index.html` y `favoritos.html`: la app usa exactamente esas dos páginas (más `login.html` y `admin.html` del reto personal).
 
 ## 3. Requisitos técnicos obligatorios
 
-> Dónde se cumplen: `src/modelo/modelo.js` y `src/controlador/controlador.js` (comentarios `// Decisión:`).
-> Eventos usados: `click`, `input`, `change`, `keydown` (teclado: `/` y `Escape`) y `hidden.bs.modal`.
+> Dónde se cumplen: `js/cartelera.js`, `js/favoritos.js` y `js/comun.js` (comentarios `// Decisión:`).
+> Eventos usados: `click`, `input`, `change`, `keydown` (teclado: `/`) y `submit` (login).
 > Métodos de array: `filter`, `map`, `sort` (mutable, sobre una copia), `find`, `findIndex`, `some`, `includes`, `flatMap`, `reduce`, `forEach`, `join`, `slice`.
 
 ### Regla de la decisión
@@ -131,7 +131,7 @@ Ideas del enunciado: modo oscuro que se recuerda, estadísticas por género de l
 - [ ] Un único **ZIP** en la tarea de Moodle: **`apellido-nombre-seriesapp.zip`**.
 - [ ] Contiene la carpeta completa: HTML, CSS, JavaScript, imágenes propias y **`README.md`**.
 - [ ] Comprobar que la app **funciona al abrirla desde la carpeta descomprimida**.
-  - API key: resuelto. El ZIP se entrega directamente (no se descarga de GitHub) e incluye `src/config/env.js` con la key.
+  - API key: resuelto. El ZIP se entrega directamente (no se descarga de GitHub) e incluye `js/env.js` con la key (sin `.env` ni `npm run env`: se escribe a mano a partir de `js/env.example.js`).
   - Apertura: resuelto. El profesor la abrirá con **Live Server** (confirmado). Los módulos ES no funcionan con doble clic (`file://`): hay que indicarlo en el README, en "Cómo abrir y usar la aplicación".
 
 ### Contenido del README

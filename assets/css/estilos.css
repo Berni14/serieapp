@@ -3,7 +3,7 @@
    Paleta: Noche de estreno · Tipografía: Bebas Neue + Inter
    Norma: nada de degradados, solo colores sólidos.
    Se carga DESPUÉS de bootstrap.min.css para sobrescribirlo.
-   Las fuentes se cargan con <link> en index.html.
+   Las fuentes se cargan con <link> en cada página HTML.
    Todos los colores salen de los tokens del punto 1.
    ========================================================= */
 
@@ -180,12 +180,11 @@ h1, h2, h3, h4, .font-title, .navbar-brand {
   letter-spacing: .04em;
   border: 1px solid currentColor;
 }
-.role-guest { color: var(--color-muted); }
-.role-user  { color: var(--color-accent); }
+.role-invitado { color: var(--color-muted); }
+.role-usuario { color: var(--color-accent); }
 .role-admin { color: var(--color-primary); }
 
 /* Foco visible para navegación con teclado */
-#app:focus { outline: none; }
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--color-accent);
@@ -259,47 +258,10 @@ button:focus-visible {
 .search-field .form-control:focus ~ kbd { display: none; }
 .browser-toolbar .form-select { flex: 0 1 13rem; }
 
-/* ---------- Chips de género ---------- */
-.genre-chips {
-  display: flex;
-  gap: .5rem;
-  margin-bottom: 1rem;
-  padding-bottom: .4rem;
-  overflow-x: auto;              /* en móvil se desplazan en horizontal */
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-border) transparent;
-}
-.genre-chips:empty { display: none; }
-.chip {
-  flex: 0 0 auto;
-  padding: .35rem .9rem;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--color-muted);
-  font-size: .85rem;
-  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
-}
-.chip:hover { color: var(--color-text); border-color: var(--color-muted); }
-.chip.active {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
-  font-weight: 600;
-}
-.chip-count { margin-left: .2rem; font-size: .75rem; opacity: .75; }
-
 .results-count {
   margin-bottom: .75rem;
   color: var(--color-muted);
   font-size: .875rem;
-}
-
-/* Aviso propio (invitado) */
-.alert-app {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-accent);
-  color: var(--color-text);
 }
 
 /* ---------- Tarjeta de película ---------- */
@@ -413,22 +375,6 @@ button:focus-visible {
 }
 .movie-card .btn-save.is-saved { background-color: var(--color-accent); }
 
-/* ---------- Carga (esqueleto) ---------- */
-.movie-card-skeleton { cursor: default; }
-.movie-card-skeleton:hover { transform: none; border-color: var(--color-border); box-shadow: none; }
-.skeleton {
-  background-color: var(--color-surface-2);
-  border-radius: var(--radius-sm);
-  animation: skeleton-pulse 1s ease-in-out infinite alternate;
-}
-.skeleton-poster { aspect-ratio: 2 / 3; border-radius: 0; }
-.skeleton-line { height: .8rem; margin: .8rem .75rem 0; }
-.skeleton-line.short { width: 45%; margin-bottom: .9rem; }
-@keyframes skeleton-pulse {
-  from { opacity: .45; }
-  to   { opacity: 1; }
-}
-
 /* ---------- Estados: error y sin resultados ---------- */
 .state-box {
   padding: 3rem 1.25rem;
@@ -437,7 +383,6 @@ button:focus-visible {
   border-radius: var(--radius-lg);
   text-align: center;
 }
-.state-box svg { fill: none; stroke: var(--color-primary); stroke-width: 1.5; margin-bottom: .75rem; }
 .state-box-title { font-size: 1.9rem; }
 
 /* ---------- Modal de detalle ---------- */
@@ -482,8 +427,7 @@ button:focus-visible {
 
 /* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .movie-card,
-  .skeleton { transition: none; animation: none; }
+  .movie-card { transition: none; }
   .movie-card:hover,
   .movie-card:focus-within { transform: none; }
 }
@@ -534,24 +478,6 @@ button:focus-visible {
 }
 .login-demo summary:hover { color: var(--color-text); }
 
-.demo-fill {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  width: 100%;
-  padding: .5rem .6rem;
-  margin-top: .35rem;
-  background-color: var(--color-surface-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  color: var(--color-text);
-  font-size: .85rem;
-  text-align: left;
-  transition: border-color var(--transition);
-}
-.demo-fill:hover { border-color: var(--color-accent); }
-.demo-fill .role-badge { margin-left: 0; }
-.demo-fill code { color: var(--color-accent); }
 
 
 /* =========================================================
@@ -588,17 +514,9 @@ button:focus-visible {
 .watchlist-star { color: var(--color-accent); }
 
 /* =========================================================
-   PÁGINAS DE MENSAJE (403, 404, admin)
+   PÁGINAS DE MENSAJE
    ========================================================= */
 .message-page { padding: 3rem 0; }
-.error-code {
-  font-family: var(--font-title);
-  font-size: 7rem;
-  line-height: 1;
-  color: var(--color-primary);
-  margin-bottom: .5rem;
-}
-
 /* =========================================================
    FOOTER
    ========================================================= */

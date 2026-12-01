@@ -130,3 +130,26 @@ Formato: fecha · qué se hizo · archivos afectados.
 - `assets/css/estilos.css`: sección "Ver más tarde" (tarjetas de resumen).
 - `docs/requisitos.md`: marcados los 3 requisitos de la pantalla de favoritos y el de que se mantengan al recargar.
 - Comprobado en Node: resumen, media, orden, quitar y lista vacía. No se ha probado en el navegador (la extensión de Chrome no estaba conectada).
+
+## 2026-12-01
+
+### Refactorización: frontend sencillo, sin MVC
+- Eliminada toda la carpeta `src/` (router, modelo, controlador, plantillas y utils).
+- Páginas HTML separadas: `index.html` (cartelera), `favoritos.html` (ver más tarde), `login.html` y `admin.html`. Navegación con enlaces normales, sin rutas hash.
+- `js/`: `config.js` (API, roles y usuarios), `comun.js` (sesión, favoritos en localStorage, navbar y HTML de la tarjeta) y un script por página: `cartelera.js`, `favoritos.js`, `login.js` y `admin.js`.
+- Simplificaciones: una sola lista (`now_playing`, sin catálogo), género con un desplegable en vez de chips, spinner en vez de tarjetas esqueleto, login sin hash SHA-256 (la contraseña se compara tal cual), sin `AbortController` ni `render`/`destroy`. "Ver más tarde" ya no abre el modal.
+- Invitado y admin ya no ven el botón de guardar (antes el invitado veía un aviso).
+- Se mantienen todos los requisitos del enunciado y los comentarios `// Decisión:`.
+- `scripts/generate-env.js` y `.gitignore`: `env.js` pasa a `js/env.js`. Mantenido el flujo `.env` → `npm run env`.
+- `assets/css/estilos.css`: quitados chips, esqueleto, aviso de invitado, `demo-fill` y `error-code`. Clases de rol renombradas a `role-invitado` y `role-usuario`.
+- Comprobado: sintaxis de todos los scripts, que todas las clases usadas existen en el CSS o en Bootstrap y `npm run env`. No se ha probado en el navegador.
+
+### `index.html` como página principal
+- `login.html`, `favoritos.html` y `admin.html` pasan a `paginas/`. En la raíz solo queda `index.html`.
+- Sus enlaces al CSS y a los scripts ahora empiezan por `../`.
+- `js/comun.js`: nueva función `ruta(archivo)` que añade `../` si la página está en `paginas/`. La usan la navbar, `protegerPagina`, `cerrarSesion`, `login.js` y `favoritos.js`.
+
+### API key sin `.env` ni Node
+- Eliminados `scripts/generate-env.js`, `package.json`, `.env` y `.env.example`. El proyecto ya no necesita Node.
+- `js/env.js` se escribe a mano (export `ENV` con `TMDB_API_KEY`) y sigue en `.gitignore`.
+- Nueva plantilla `js/env.example.js` (sí se sube al repositorio).

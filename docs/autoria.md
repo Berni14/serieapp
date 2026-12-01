@@ -192,3 +192,22 @@ Se actualiza en cada cambio, igual que `changelog.md`.
 | Resumen con cuántas hay y su media (sin contar las películas sin nota), la última guardada primero | Claude | `src/modelo/modelo.js` |
 | Quitar desde la tarjeta o desde el modal (que se cierra) y mensaje de lista vacía con enlaces | Claude | `src/controlador/controlador.js`, `src/plantillas/cuerpoCartelera.js` |
 | Diseño de las tarjetas de resumen | Claude | `assets/css/estilos.css` |
+
+## 2026-12-01
+
+### Refactorización a frontend sencillo
+
+| Cambio | Autor | Archivos |
+| --- | --- | --- |
+| Quitar el MVC: un frontend mucho más sencillo | Usuario | `src/` eliminado |
+| Varias páginas HTML, cada una con su script (propuesto por Claude) | Usuario | `index.html`, `favoritos.html`, `login.html`, `admin.html`, `js/` |
+| Mantener el login de 3 roles, más simple: sin hash (propuesto por Claude) | Usuario | `js/login.js`, `js/config.js` |
+| Una sola lista de películas, sin catálogo (propuesto por Claude) | Usuario | `js/cartelera.js` |
+| Mantener `.env` + `npm run env` | Usuario | `scripts/generate-env.js`, `.gitignore` |
+| `comun.js` para el código compartido entre páginas | Claude | `js/comun.js` |
+| Género con desplegable, spinner de carga, invitado y admin sin botón de guardar, sin modal en Ver más tarde | Claude | `js/cartelera.js`, `js/favoritos.js` |
+| Limpieza del CSS que ya no se usa | Claude | `assets/css/estilos.css` |
+| `index.html` como página principal y el resto en una subcarpeta | Usuario | `paginas/` |
+| Nombre de la carpeta `paginas/` y función `ruta()` para los enlaces | Claude | `paginas/*.html`, `js/comun.js`, `js/login.js`, `js/favoritos.js`, `js/admin.js` |
+| Quitar el generador del `.env` y escribir `js/env.js` a mano | Usuario | `scripts/`, `package.json`, `.env`, `.env.example` eliminados |
+| Plantilla `js/env.example.js` | Claude (propuesto y aceptado) | `js/env.example.js` |

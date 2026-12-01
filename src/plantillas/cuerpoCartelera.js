@@ -2,9 +2,10 @@
  * Plantilla: cuerpo de las páginas.
  * - cuerpoCartelera(): estructura de cartelera y catálogo (cabecera, filtros, rejilla y modal).
  * - Estados de la rejilla: error, sin resultados, aviso para invitados.
- * - paginaMensaje(): páginas sencillas de texto (403, 404, admin, ver más tarde).
+ * - cuerpoVerMasTarde(): página "Ver más tarde" (resumen, rejilla, lista vacía).
+ * - paginaMensaje(): páginas sencillas de texto (403, 404, admin).
  */
-import { escapeHTML, ICONS } from '../utils/utils.js';
+import { escapeHTML, formatRating, ICONS } from '../utils/utils.js';
 import { filtrosPelicula } from './filtrosPelicula.js';
 import { modalPelicula } from './peliculaDesplegada.js';
 
@@ -72,6 +73,60 @@ export function avisoInvitado() {
       Para guardar películas en <strong>Ver más tarde</strong> tienes que iniciar sesión.
       <button type="button" class="btn btn-sm btn-primary ms-2" data-action="login">Iniciar sesión</button>
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar aviso"></button>
+    </div>`;
+}
+
+/* ---------- Ver más tarde ---------- */
+
+/** Estructura de la página "Ver más tarde". El controlador rellena el resumen y la rejilla. */
+export function cuerpoVerMasTarde() {
+  return `
+    <section class="watchlist">
+      ${cabecera({
+        eyebrow: 'Tu lista',
+        title: 'Ver más tarde',
+        subtitle: 'Las películas que has guardado. Pulsa el marcador de una tarjeta para quitarla.',
+      })}
+      <div data-ref="summary" aria-live="polite"></div>
+
+      <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl-5 g-3 g-lg-4" data-ref="grid"></div>
+
+      ${modalPelicula()}
+    </section>`;
+}
+
+/**
+ * Cuántas películas hay guardadas y su puntuación media.
+ * @param {{ count: number, average: number }} datos
+ */
+export function resumenGuardadas({ count, average }) {
+  if (!count) return '';
+  return `
+    <dl class="watchlist-stats">
+      <div class="watchlist-stat">
+        <dt>${count === 1 ? 'Película guardada' : 'Películas guardadas'}</dt>
+        <dd>${count}</dd>
+      </div>
+      <div class="watchlist-stat">
+        <dt>Puntuación media</dt>
+        <dd><span class="watchlist-star" aria-hidden="true">★</span> ${formatRating(average)}</dd>
+      </div>
+    </dl>`;
+}
+
+/** Mensaje cuando no hay ninguna película guardada, con enlaces para ir a buscar alguna. */
+export function estadoSinGuardadas() {
+  return `
+    <div class="col-12">
+      <div class="state-box">
+        ${ICONS.film}
+        <h2 class="state-box-title">Todavía no has guardado ninguna película</h2>
+        <p class="text-muted-app">Pulsa el marcador de una tarjeta para guardarla aquí y verla más tarde.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <a class="btn btn-primary" href="#/cartelera">Ver la cartelera</a>
+          <a class="btn btn-outline-light" href="#/catalogo">Explorar el catálogo</a>
+        </div>
+      </div>
     </div>`;
 }
 

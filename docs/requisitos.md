@@ -47,13 +47,14 @@ Equivalencia de los campos que pide el enunciado:
 - [x] Desde el modal se puede marcar o desmarcar como favorita.
 
 ### Favoritos (`favoritos.html`)
-- [ ] Veo mis favoritas y puedo **quitar** cualquiera.
-- [ ] Veo **cuántas** favoritas tengo y su **puntuación media**.
-- [ ] Si no tengo ninguna, un **mensaje que invita a añadir** alguna.
+> En la app es la página **Ver más tarde** (`#/ver-mas-tarde`, solo rol usuario).
+- [x] Veo mis favoritas y puedo **quitar** cualquiera.
+- [x] Veo **cuántas** favoritas tengo y su **puntuación media**.
+- [x] Si no tengo ninguna, un **mensaje que invita a añadir** alguna.
 
 ### En toda la aplicación
 - [ ] **Barra de navegación común** en las pantallas.
-- [ ] Al **recargar o cambiar de pantalla**, los favoritos siguen ahí.
+- [x] Al **recargar o cambiar de pantalla**, los favoritos siguen ahí.
 - [ ] Diseño adaptado a **móvil, tableta y escritorio**.
 
 > El enunciado nombra `index.html` y `favoritos.html`, pero dice "cómo lo resolvés es decisión tuya". Nuestra SPA con rutas hash debe justificarse en el README.

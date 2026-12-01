@@ -309,6 +309,26 @@ export const WatchlistModel = {
     const list = saved ? this.add(username, movie) : this.remove(username, movie.id);
     return { saved, list };
   },
+
+  /** Lista para mostrar: la última guardada, la primera. */
+  sortedBySaved(list) {
+    // Decisión: copiar con spread antes de sort, porque sort cambia el array sobre el que se llama
+    // (y no ordenar `list` directamente, que es la lista que guarda el estado del controlador).
+    return [...list].sort((a, b) => (b.savedAt ?? 0) - (a.savedAt ?? 0));
+  },
+
+  /**
+   * Cuántas películas hay y su puntuación media.
+   * La media solo cuenta las que tienen nota (las que aún no tienen votos salen con 0 y la bajarían).
+   * @returns {{ count: number, average: number }}
+   */
+  stats(list) {
+    const rated = list.filter(({ rating }) => rating > 0);
+    // Decisión: reduce, porque suma todas las notas en un solo valor
+    // (y no un bucle for con una variable acumuladora fuera).
+    const total = rated.reduce((sum, { rating }) => sum + rating, 0);
+    return { count: list.length, average: rated.length ? total / rated.length : 0 };
+  },
 };
 
 /* =========================================================

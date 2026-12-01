@@ -188,3 +188,7 @@ Se actualiza en cada cambio, igual que `changelog.md`.
 | Quitar la ruta `/pelicula/:id` | Claude | `src/rutas.js` |
 | Cada parte en su carpeta aunque tenga un solo archivo | Usuario | `src/config/`, `src/rutas/`, `src/modelo/`, `src/controlador/`, `src/utils/` |
 | `env.js` junto a `config.js` y `app.js` en la raíz de `src/` | Claude | `src/config/env.js`, `src/app.js` |
+| Seguir con la página "Ver más tarde" | Usuario | — |
+| Resumen con cuántas hay y su media (sin contar las películas sin nota), la última guardada primero | Claude | `src/modelo/modelo.js` |
+| Quitar desde la tarjeta o desde el modal (que se cierra) y mensaje de lista vacía con enlaces | Claude | `src/controlador/controlador.js`, `src/plantillas/cuerpoCartelera.js` |
+| Diseño de las tarjetas de resumen | Claude | `assets/css/estilos.css` |

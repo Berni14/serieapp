@@ -121,3 +121,12 @@ Formato: fecha · qué se hizo · archivos afectados.
 - Cada archivo tiene su carpeta aunque sea el único: `src/config/` (`config.js` y `env.js`), `src/rutas/rutas.js`, `src/modelo/modelo.js`, `src/controlador/controlador.js` y `src/utils/utils.js`. `app.js` se queda en `src/` como entrada.
 - Actualizados los `import`, `scripts/generate-env.js` y `.gitignore` (vuelve a `src/config/env.js`).
 - Comprobado: sintaxis, `npm run env`, que `env.js` sigue ignorado por git, páginas de la tabla de rutas, plantillas con datos reales de TMDB y login.
+
+### Página "Ver más tarde"
+- `src/controlador/controlador.js`: página `verMasTarde` con estado propio (`saved`). Pinta el resumen y las tarjetas a partir del estado, quita películas desde la tarjeta o desde el modal (que se cierra), abre el detalle en el modal y devuelve el foco al cerrarlo.
+- `disposeModal()`: la limpieza del modal al salir de una página, ahora compartida por la cartelera/catálogo y "Ver más tarde".
+- `src/modelo/modelo.js`: `WatchlistModel.stats()` (cuántas hay y su media con `reduce`, sin contar las que no tienen nota) y `WatchlistModel.sortedBySaved()` (la última guardada primero; `sort` sobre una copia con spread).
+- `src/plantillas/cuerpoCartelera.js`: `cuerpoVerMasTarde`, `resumenGuardadas` y `estadoSinGuardadas` (mensaje con enlaces a la cartelera y al catálogo).
+- `assets/css/estilos.css`: sección "Ver más tarde" (tarjetas de resumen).
+- `docs/requisitos.md`: marcados los 3 requisitos de la pantalla de favoritos y el de que se mantengan al recargar.
+- Comprobado en Node: resumen, media, orden, quitar y lista vacía. No se ha probado en el navegador (la extensión de Chrome no estaba conectada).

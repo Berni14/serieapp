@@ -3,8 +3,9 @@
  *
  *  1. Cartelera y catálogo (createMovieBrowser)
  *  2. Login
- *  3. Páginas sencillas (ver más tarde, admin, error)
- *  4. Navbar y footer
+ *  3. Ver más tarde
+ *  4. Páginas sencillas (admin, error)
+ *  5. Navbar y footer
  *
  * Cada página es un objeto { render(outlet, props), destroy() } que usa el router (rutas.js).
  */
@@ -22,7 +23,20 @@ import { peliculaDesplegada } from '../plantillas/peliculaDesplegada.js';
 import { chipsGenero } from '../plantillas/filtrosPelicula.js';
 import {
   cuerpoCartelera, textoResultados, estadoError, estadoVacio, avisoInvitado, paginaMensaje,
+  cuerpoVerMasTarde, resumenGuardadas, estadoSinGuardadas,
 } from '../plantillas/cuerpoCartelera.js';
+
+/**
+ * Cierra del todo el modal al salir de la página.
+ * Si se cambia de página con el modal abierto (botón Atrás), Bootstrap deja el fondo oscuro puesto.
+ */
+function disposeModal(modal) {
+  modal?.dispose();
+  document.querySelectorAll('.modal-backdrop').forEach((el) => el.remove());
+  document.body.classList.remove('modal-open');
+  document.body.style.removeProperty('overflow');
+  document.body.style.removeProperty('padding-right');
+}
 
 /* =========================================================
    1. Cartelera y catálogo
@@ -277,13 +291,7 @@ function createMovieBrowser({ list, pages, texts }) {
       root?.removeEventListener('change', onChange);
       document.removeEventListener('keydown', onKeydown);
 
-      // Si se cambia de página con el modal abierto (botón Atrás), se quita también el fondo oscuro
-      modal?.dispose();
-      document.querySelectorAll('.modal-backdrop').forEach((el) => el.remove());
-      document.body.classList.remove('modal-open');
-      document.body.style.removeProperty('overflow');
-      document.body.style.removeProperty('padding-right');
-
+      disposeModal(modal);
       root = modal = abort = lastFocus = state = session = null;
     },
   };
@@ -430,7 +438,89 @@ const loginPage = (() => {
 })();
 
 /* =========================================================
-   3. Páginas sencillas
+   3. Ver más tarde (los favoritos del enunciado). Solo rol usuario.
+   Las películas se leen de localStorage, así que siguen ahí al recargar o cambiar de página.
+   ========================================================= */
+
+const verMasTarde = (() => {
+  let root = null;
+  let session = null;
+  let saved = [];         // Estado: películas guardadas
+  let modal = null;
+  let lastFocus = null;
+
+  const $ = (ref) => root.querySelector(`[data-ref="${ref}"]`);
+  const findMovie = (id) => saved.find((movie) => movie.id === id);
+
+  /** Vuelve a pintar el resumen y las tarjetas a partir del estado. */
+  function paint() {
+    const list = WatchlistModel.sortedBySaved(saved);
+    $('summary').innerHTML = resumenGuardadas(WatchlistModel.stats(list));
+    $('grid').innerHTML = list.length
+      ? list.map((movie) => tarjetaPelicula(movie, { saved: true, canSave: true })).join('')
+      : estadoSinGuardadas();
+  }
+
+  function remove(id) {
+    saved = WatchlistModel.remove(session.username, id);
+    paint();
+  }
+
+  function openModal(id) {
+    const movie = findMovie(id);
+    if (!movie) return;
+    lastFocus = document.activeElement;
+    $('modal-content').innerHTML = peliculaDesplegada(movie, { saved: true, canSave: true });
+    modal.show();
+  }
+
+  function onClick(event) {
+    // Quitar: el botón está dentro de la tarjeta, así que se comprueba ANTES que el clic en la tarjeta
+    const button = event.target.closest('[data-action="toggle-save"]');
+    if (button) {
+      // Si se quita desde el modal, se cierra: la película ya no está en la lista
+      if (button.closest('.modal')) modal.hide();
+      remove(Number(button.dataset.id));
+      return;
+    }
+
+    const card = event.target.closest('.movie-card[data-id]');
+    if (card) openModal(Number(card.dataset.id));
+  }
+
+  /** Al cerrar el modal, el foco vuelve a la tarjeta; si se ha quitado, al principio de la página (<main>). */
+  function onModalHidden() {
+    (lastFocus?.isConnected ? lastFocus : root)?.focus?.();
+    lastFocus = null;
+  }
+
+  return {
+    render(outlet) {
+      root = outlet;
+      session = SessionModel.get();
+      saved = WatchlistModel.getAll(session.username);
+
+      outlet.innerHTML = cuerpoVerMasTarde();
+      outlet.addEventListener('click', onClick);
+
+      const modalEl = $('modal');
+      modal = window.bootstrap.Modal.getOrCreateInstance(modalEl);
+      modalEl.addEventListener('hidden.bs.modal', onModalHidden);
+
+      paint();
+    },
+
+    destroy() {
+      root?.removeEventListener('click', onClick);
+      disposeModal(modal);
+      root = modal = lastFocus = session = null;
+      saved = [];
+    },
+  };
+})();
+
+/* =========================================================
+   4. Páginas sencillas
    ========================================================= */
 
 const ERROR_MESSAGES = {
@@ -441,15 +531,6 @@ const ERROR_MESSAGES = {
 const errorPage = {
   render(outlet, { code }) {
     outlet.innerHTML = paginaMensaje({ code, ...(ERROR_MESSAGES[code] ?? ERROR_MESSAGES[404]), link: true });
-  },
-};
-
-const verMasTarde = {
-  render(outlet) {
-    outlet.innerHTML = paginaMensaje({
-      title: 'Ver más tarde',
-      text: 'Aquí estarán las películas que has guardado para ver más adelante.',
-    });
   },
 };
 
@@ -466,7 +547,7 @@ const admin = {
 export const paginas = { login: loginPage, cartelera, catalogo, verMasTarde, admin, error: errorPage };
 
 /* =========================================================
-   4. Navbar y footer
+   5. Navbar y footer
    ========================================================= */
 
 let navListening = false;

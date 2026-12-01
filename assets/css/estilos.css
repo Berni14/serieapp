@@ -555,7 +555,40 @@ button:focus-visible {
 
 
 /* =========================================================
-   PÁGINAS DE MENSAJE (403, 404, admin, ver más tarde)
+   VER MÁS TARDE
+   ========================================================= */
+.watchlist-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin: 0 0 1.5rem;
+}
+.watchlist-stat {
+  flex: 1 1 10rem;
+  max-width: 14rem;
+  padding: .9rem 1.1rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.watchlist-stat dt {
+  color: var(--color-muted);
+  font-size: .8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.watchlist-stat dd {
+  margin: .15rem 0 0;
+  font-family: var(--font-title);
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--color-text);
+}
+.watchlist-star { color: var(--color-accent); }
+
+/* =========================================================
+   PÁGINAS DE MENSAJE (403, 404, admin)
    ========================================================= */
 .message-page { padding: 3rem 0; }
 .error-code {

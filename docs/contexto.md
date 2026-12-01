@@ -158,14 +158,26 @@ Las dos páginas usan el mismo controlador, `createMovieBrowser({ list, pages, t
   - Admin: no ve el botón.
 - **Eventos**: delegación en la página (`click`, `input`, `change`). En la rejilla, `stopPropagation()` para que el botón de guardar no abra el modal. `keydown` en el documento: `/` enfoca el buscador y `Escape` lo vacía.
 
-## 8. Cómo ejecutar
+## 8. Ver más tarde
+
+Los favoritos del enunciado. Ruta `#/ver-mas-tarde`, solo para el rol usuario. Página `verMasTarde` en `controlador/controlador.js`.
+
+- **Estado**: `saved`, la lista leída de localStorage (`WatchlistModel.getAll`). Por eso sigue ahí al recargar o cambiar de página.
+- **Resumen**: cuántas hay y la puntuación media (`WatchlistModel.stats`, con `reduce`). La media solo cuenta las películas con nota (las que no tienen votos salen con 0 y la bajarían).
+- **Orden**: la última guardada, la primera (`WatchlistModel.sortedBySaved`, `sort` sobre una copia hecha con spread).
+- **Quitar**: con el marcador de la tarjeta o desde el modal (que se cierra). El resumen y la rejilla se vuelven a pintar.
+- **Lista vacía**: mensaje que invita a añadir películas, con enlaces a la cartelera y al catálogo.
+- Al pulsar una tarjeta se abre el mismo modal de detalle que en la cartelera.
+- Plantillas: `cuerpoVerMasTarde`, `resumenGuardadas` y `estadoSinGuardadas` en `plantillas/cuerpoCartelera.js`.
+
+## 9. Cómo ejecutar
 
 1. Poner la API key en `.env` (`TMDB_API_KEY=...`). Si no existe, copiar `.env.example` como `.env`.
 2. `npm run env` → genera `src/config/env.js`. Repetirlo cada vez que cambie `.env`. Si falta la key o tiene el valor de ejemplo, el script da error y no genera nada.
 3. Servir el proyecto con la extensión **Live Server** de VS Code (así la abrirá el profesor, confirmado). Los módulos ES **no funcionan abriendo `index.html` con doble clic** (`file://`).
 - Aviso: en una app solo de front la key acaba visible en el navegador (pestaña Red). El `.env` evita subirla al repositorio, no ocultarla a quien use la web.
 
-## 9. Diseño
+## 10. Diseño
 
 Estudio completo en [`diseno.md`](diseno.md), con vista visual en [`paletas.html`](paletas.html).
 
@@ -175,7 +187,7 @@ Estudio completo en [`diseno.md`](diseno.md), con vista visual en [`paletas.html
 - `assets/css/estilos.css` (único CSS) define los tokens (`--color-*`, sus versiones `-rgb`, hover y pulsado del primario, `--font-*`) en un único bloque, los mapea a las variables de Bootstrap 5.3 y estiliza los componentes comunes (botones, navbar, cards, formularios, modales, `.rating-badge`). Se carga después de Bootstrap.
 - Debajo están, por secciones, los componentes de películas, el login, las páginas de mensaje y el footer. Todo usa solo los tokens, nunca colores sueltos.
 
-## 10. Estado actual
+## 11. Estado actual
 
 - [x] Plan leído y decisiones base tomadas (localStorage, rutas hash, API key disponible)
 - [x] Estructura de carpetas creada
@@ -197,7 +209,7 @@ Estudio completo en [`diseno.md`](diseno.md), con vista visual en [`paletas.html
 - [x] Estructura centralizada: `modelo.js`, `controlador.js`, `rutas.js` y 7 plantillas. Un solo CSS. Footer nuevo. Tests quitados (no se entregan)
 - [x] Una carpeta por parte: `config/`, `rutas/`, `modelo/`, `controlador/`, `utils/` y `plantillas/`
 - [x] Model de "Ver más tarde" (`WatchlistModel`)
-- [ ] Página "Ver más tarde" (cuántas hay, puntuación media, quitar, mensaje si está vacía)
+- [x] Página "Ver más tarde" (cuántas hay, puntuación media, quitar, mensaje si está vacía)
 - [ ] Panel admin decorativo
 - [x] `docs/requisitos.md` con las restricciones del enunciado
 - [ ] Comentarios `// Decisión:` en cada bloque de requisitos

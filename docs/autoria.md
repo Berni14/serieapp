@@ -211,3 +211,27 @@ Se actualiza en cada cambio, igual que `changelog.md`.
 | Nombre de la carpeta `paginas/` y función `ruta()` para los enlaces | Claude | `paginas/*.html`, `js/comun.js`, `js/login.js`, `js/favoritos.js`, `js/admin.js` |
 | Quitar el generador del `.env` y escribir `js/env.js` a mano | Usuario | `scripts/`, `package.json`, `.env`, `.env.example` eliminados |
 | Plantilla `js/env.example.js` | Claude (propuesto y aceptado) | `js/env.example.js` |
+
+### Spinner y documentación
+
+| Cambio | Autor | Archivos |
+| --- | --- | --- |
+| Que el spinner se vea mientras cargan las películas | Usuario | `index.html` |
+| Poner el spinner directamente en el HTML (y no solo desde el JS) | Claude | `index.html` |
+| Documento que lo explique todo al máximo detalle | Usuario | `docs/explicacion.md` |
+| Estructura y contenido del documento (incluida la sección de preparación de la defensa) | Claude | `docs/explicacion.md` |
+| Detectar que `classList` no se usa y desmarcarlo en los requisitos | Claude | `docs/requisitos.md` |
+| Cumplir el requisito de `classList` | Usuario | `js/cartelera.js` |
+| Hacerlo con el filtro activo (y no con el marcador de favorito), propuesto por Claude | Usuario | `js/cartelera.js`, `assets/css/estilos.css` |
+
+### Página 3, Ver más y Novedades
+
+| Cambio | Autor | Archivos |
+| --- | --- | --- |
+| Pedir también la página 3 | Usuario | `js/cartelera.js` |
+| Implementación de la página 3 | Claude | `js/cartelera.js` |
+| Enseñar de 20 en 20 con un botón "Ver más" | Usuario | `js/cartelera.js`, `index.html` |
+| Hacerlo con `slice` sobre la lista ya filtrada y volver a 20 al cambiar un filtro | Claude | `js/cartelera.js` |
+| Contador "Mostrando 20 de 57" | Usuario (propuesto por Claude) | `js/cartelera.js` |
+| Sección "Novedades" con las 5 últimas estrenadas | Usuario | `index.html`, `js/cartelera.js`, `assets/css/estilos.css` |
+| Descartar las de fecha futura y ponerla encima de los filtros | Claude | `js/cartelera.js`, `index.html` |

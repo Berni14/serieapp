@@ -153,3 +153,23 @@ Formato: fecha · qué se hizo · archivos afectados.
 - Eliminados `scripts/generate-env.js`, `package.json`, `.env` y `.env.example`. El proyecto ya no necesita Node.
 - `js/env.js` se escribe a mano (export `ENV` con `TMDB_API_KEY`) y sigue en `.gitignore`.
 - Nueva plantilla `js/env.example.js` (sí se sube al repositorio).
+
+### Spinner de carga en el HTML
+- `index.html`: el recuadro "Cargando películas…" con el spinner viene ya escrito dentro de `#rejilla`. Antes lo ponía solo `cartelera.js`, y mientras se descargaban Bootstrap y los módulos la rejilla se veía vacía. `cartelera.js` lo sigue pintando al pulsar Reintentar.
+- Comprobado en Edge headless con Live Server simulado: la cartelera carga 40 películas.
+
+### Documento de explicación completa
+- Nuevo `docs/explicacion.md`: explicación de todo el proyecto (archivos, funciones, flujo, `localStorage`, API, CSS, dónde se cumple cada requisito, casos límite, problemas típicos y preparación de la defensa).
+- `docs/requisitos.md`: desmarcado "cambios visuales con `classList`", porque `classList` no se usa en ningún archivo. Queda como pendiente.
+
+### Filtro activo con `classList`
+- `js/cartelera.js`: en `pintar()`, `classList.toggle('is-active', ...)` marca el buscador y el desplegable de género cuando están filtrando. Con su comentario `// Decisión:`.
+- `assets/css/estilos.css`: clase `.is-active` en la barra de filtros (borde amarillo).
+- `docs/requisitos.md`: vuelto a marcar el requisito de `classList`, ya cumplido. Actualizados `explicacion.md` y `contexto.md`.
+
+### Página 3, "Ver más" y Novedades
+- `js/cartelera.js`: se pide también la página 3 de `now_playing` (hasta 60 películas).
+- `js/cartelera.js` + `index.html`: la rejilla enseña 20 películas y el botón "Ver más" suma 20 cada vez (`slice`); se oculta cuando no quedan. Al cambiar búsqueda, género u orden se vuelve a 20.
+- `js/cartelera.js`: el contador cuenta sobre la lista filtrada: "Mostrando 20 de 57 películas", o "57 películas" si se ven todas.
+- `index.html` + `js/cartelera.js` + `assets/css/estilos.css`: nueva sección "Novedades" con los 5 últimos estrenos (fecha ≤ hoy), sin filtros, con modal y guardar por delegación.
+- Docs: `explicacion.md` y `contexto.md` al día.

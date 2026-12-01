@@ -98,7 +98,7 @@ Equivalencia de los campos que pide el enunciado:
 - [x] Cada vez que el estado cambia, **una función vuelve a pintar** la interfaz.
 - [x] El HTML de las tarjetas se **genera a partir de los datos**.
 - [x] Cada tarjeta guarda su identificador en un atributo **`data-*`** (que se lee con `dataset`).
-- [x] Los cambios visuales (favorita, filtro activo) se hacen con **`classList`**.
+- [x] Los cambios visuales (favorita, filtro activo) se hacen con **`classList`**. (Filtro activo: `classList.toggle` en `pintar()` de `cartelera.js`.)
 
 ### Persistencia
 - [x] Favoritos guardados en **localStorage con JSON**.

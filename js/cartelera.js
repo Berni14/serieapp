@@ -21,6 +21,9 @@ const selectGenero = document.getElementById('genero');
 const selectOrden = document.getElementById('orden');
 const contador = document.getElementById('contador');
 const rejilla = document.getElementById('rejilla');
+const btnVerMas = document.getElementById('btn-ver-mas');
+const seccionNovedades = document.getElementById('novedades');
+const rejillaNovedades = document.getElementById('rejilla-novedades');
 const modalContenido = document.getElementById('modal-contenido');
 const modal = new bootstrap.Modal(document.getElementById('modal'));
 
@@ -37,6 +40,10 @@ let busqueda = '';
 let genero = '';
 let orden = 'popular';
 let peliculaAbierta = null; // id de la película que se ve en el modal
+
+// "Ver más": cuántas tarjetas se enseñan. Empieza en 20 y cada clic suma 20.
+const POR_TANDA = 20;
+let visibles = POR_TANDA;
 
 // Solo el rol usuario puede guardar películas. El invitado tiene permisos mínimos
 // y el admin solo gestiona; por eso a ellos no se les enseña el botón.
@@ -82,12 +89,13 @@ async function cargarPeliculas() {
   contador.textContent = '';
 
   try {
-    // Decisión: Promise.all, porque las 3 peticiones no dependen unas de otras y así llegan a la vez
-    // (y no una detrás de otra con tres await, que tardaría el triple).
-    const [datosGeneros, pagina1, pagina2] = await Promise.all([
+    // Decisión: Promise.all, porque las 4 peticiones no dependen unas de otras y así llegan a la vez
+    // (y no una detrás de otra con cuatro await, que tardaría el cuádruple).
+    const [datosGeneros, pagina1, pagina2, pagina3] = await Promise.all([
       pedirAPI('/genre/movie/list'),
       pedirAPI('/movie/now_playing', '&region=ES&page=1'),
       pedirAPI('/movie/now_playing', '&region=ES&page=2'),
+      pedirAPI('/movie/now_playing', '&region=ES&page=3'),
     ]);
 
     // TMDB da los géneros como números (28, 12…). Se crea un objeto { 28: 'Acción', 12: 'Aventura', … }
@@ -96,9 +104,9 @@ async function cargarPeliculas() {
       nombresGeneros[id] = name;
     });
 
-    // Se juntan las dos páginas, se quitan las repetidas (TMDB a veces repite una película)
-    // y se convierten al formato de la app.
-    peliculas = [...pagina1.results, ...pagina2.results]
+    // Se juntan las tres páginas, se quitan las repetidas (TMDB a veces repite una película)
+    // y se convierten al formato de la app. Si la página 3 no existe, TMDB da results: [] y no pasa nada.
+    peliculas = [...pagina1.results, ...pagina2.results, ...pagina3.results]
       .filter((peli, posicion, todas) => todas.findIndex(({ id }) => id === peli.id) === posicion)
       .map((peli) => convertirPelicula(peli, nombresGeneros));
 
@@ -130,7 +138,30 @@ function rellenarGeneros() {
    Cada vez que cambia el estado (búsqueda, género, orden o favoritos) se llama a pintar().
    ========================================================= */
 
+/** Las 5 películas estrenadas más recientemente. */
+function ultimasNovedades() {
+  // Fecha de hoy en formato 'AAAA-MM-DD', igual que las fechas de TMDB, para poder compararlas como texto.
+  const hoy = new Date().toISOString().slice(0, 10);
+
+  // Decisión: quitar las que tienen fecha futura, porque "novedades" son las que YA se han estrenado
+  // (y TMDB a veces mete en la cartelera alguna que se estrena dentro de unos días).
+  // filter crea una copia, así que el sort no desordena `peliculas`.
+  return peliculas
+    .filter((peli) => peli.fecha && peli.fecha <= hoy)
+    .sort((a, b) => b.fecha.localeCompare(a.fecha))
+    .slice(0, 5);
+}
+
+function pintarNovedades() {
+  rejillaNovedades.innerHTML = ultimasNovedades()
+    .map((peli) => tarjetaHTML(peli, { guardada: estaGuardada(peli.id), puedeGuardar }))
+    .join('');
+  seccionNovedades.hidden = rejillaNovedades.innerHTML === '';
+}
+
 function pintar() {
+  pintarNovedades(); // también aquí, para que el botón de guardar de Novedades se actualice
+
   const texto = busqueda.trim().toLowerCase();
 
   // Decisión: filter, porque devuelve un array NUEVO con las que cumplen
@@ -144,13 +175,27 @@ function pintar() {
   if (orden === 'titulo') lista.sort((a, b) => a.titulo.localeCompare(b.titulo, 'es'));
   if (orden === 'fecha') lista.sort((a, b) => b.fecha.localeCompare(a.fecha));
 
-  contador.textContent = lista.length === peliculas.length
-    ? `${peliculas.length} películas`
-    : `Mostrando ${lista.length} de ${peliculas.length} películas`;
+  // Cuántas se ven de verdad: `visibles`, salvo que la lista tenga menos.
+  // El total es el de la lista filtrada (si buscas "batman", son las de batman y no las 57).
+  const mostradas = Math.min(visibles, lista.length);
+  contador.textContent = mostradas === lista.length
+    ? `${lista.length} películas`
+    : `Mostrando ${mostradas} de ${lista.length} películas`;
 
+  // Filtro activo: el buscador y el desplegable de género se marcan cuando están filtrando.
+  // Decisión: classList.toggle con un segundo argumento, porque pone la clase si es true y la quita si es false
+  // (y no reescribir className, que borraría las clases de Bootstrap como form-select).
+  selectGenero.classList.toggle('is-active', genero !== '');
+  buscador.classList.toggle('is-active', texto !== '');
+
+  // Decisión: slice para pintar solo las primeras `visibles`, porque devuelve una copia del trozo
+  // (y no splice, que borraría las demás de la lista). Filtrar y ordenar se hace antes, sobre todas.
   rejilla.innerHTML = lista.length
-    ? lista.map((peli) => tarjetaHTML(peli, { guardada: estaGuardada(peli.id), puedeGuardar })).join('')
+    ? lista.slice(0, visibles).map((peli) => tarjetaHTML(peli, { guardada: estaGuardada(peli.id), puedeGuardar })).join('')
     : mensajeHTML('Ninguna película coincide', 'Prueba con otro título o con otro género.');
+
+  // El botón "Ver más" solo aparece si quedan películas sin enseñar
+  btnVerMas.hidden = visibles >= lista.length;
 
   // El botón de guardar está DENTRO de la tarjeta, y el clic en la tarjeta abre el modal.
   // Decisión: stopPropagation, porque corta el clic en el botón y no llega a la rejilla
@@ -236,6 +281,18 @@ rejilla.addEventListener('click', (evento) => {
   if (tarjeta) abrirModal(Number(tarjeta.dataset.id));
 });
 
+// Novedades: igual que la rejilla, con delegación. Primero se mira si el clic es en el botón de guardar
+// (y entonces solo se guarda); si no, se abre el modal de la tarjeta.
+rejillaNovedades.addEventListener('click', (evento) => {
+  const boton = evento.target.closest('.btn-save');
+  if (boton) {
+    cambiarFavorito(Number(boton.dataset.id));
+    return;
+  }
+  const tarjeta = evento.target.closest('.movie-card');
+  if (tarjeta) abrirModal(Number(tarjeta.dataset.id));
+});
+
 // Botón de guardar dentro del modal (también con delegación: el contenido del modal se repinta)
 modalContenido.addEventListener('click', (evento) => {
   const boton = evento.target.closest('.btn-save');
@@ -244,18 +301,28 @@ modalContenido.addEventListener('click', (evento) => {
 
 // Decisión: evento input, porque salta con cada letra (también al pegar o borrar)
 // (y no change, que solo salta al salir del campo).
+// Al cambiar la búsqueda, el género o el orden se vuelve a empezar por las 20 primeras,
+// porque es otra lista distinta.
 buscador.addEventListener('input', () => {
   busqueda = buscador.value;
+  visibles = POR_TANDA;
   pintar();
 });
 
 selectGenero.addEventListener('change', () => {
   genero = selectGenero.value;
+  visibles = POR_TANDA;
   pintar();
 });
 
 selectOrden.addEventListener('change', () => {
   orden = selectOrden.value;
+  visibles = POR_TANDA;
+  pintar();
+});
+
+btnVerMas.addEventListener('click', () => {
+  visibles += POR_TANDA;
   pintar();
 });
 

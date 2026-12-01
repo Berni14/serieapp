@@ -23,6 +23,13 @@
       <p class="page-subtitle">Las películas que se proyectan esta semana en los cines de España.</p>
     </header>
 
+    <!-- Novedades: los 5 últimos estrenos. Oculta hasta que llegan las películas;
+         no le afectan el buscador ni los filtros. -->
+    <section class="novedades" id="novedades" aria-labelledby="novedades-titulo" hidden>
+      <h2 class="section-title" id="novedades-titulo">Novedades</h2>
+      <div class="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-3 g-lg-4" id="rejilla-novedades"></div>
+    </section>
+
     <!-- Filtros: desactivados hasta que llegan las películas -->
     <div class="browser-toolbar">
       <div class="search-field">
@@ -55,6 +62,11 @@
           <div class="spinner-border text-primary" role="status"></div>
         </div>
       </div>
+    </div>
+
+    <!-- cartelera.js lo enseña solo cuando quedan películas por mostrar -->
+    <div class="text-center mt-4">
+      <button type="button" class="btn btn-primary" id="btn-ver-mas" hidden>Ver más</button>
     </div>
   </main>
 

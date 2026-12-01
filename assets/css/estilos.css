@@ -258,6 +258,19 @@ button:focus-visible {
 .search-field .form-control:focus ~ kbd { display: none; }
 .browser-toolbar .form-select { flex: 0 1 13rem; }
 
+/* Filtro en uso (cartelera.js pone y quita .is-active con classList): borde amarillo */
+.browser-toolbar .is-active {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+/* ---------- Novedades ---------- */
+.novedades { margin-bottom: 2.5rem; }
+.section-title {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+}
+
 .results-count {
   margin-bottom: .75rem;
   color: var(--color-muted);

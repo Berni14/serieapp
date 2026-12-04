@@ -87,21 +87,18 @@ Cada página HTML tiene su propio script, y lo que se repite va en `comun.js`.
 
 | Pantalla                | Captura                                                               |
 | ----------------------- | --------------------------------------------------------------------- |
-| Login                   | ![Login](docs/capturas/login.png)                                     |
-| Cartelera               | ![Cartelera](docs/capturas/cartelera.png)                             |
-| Detalle (ventana modal) | ![Detalle de una película](docs/capturas/detalle.png)                 |
-| Ver más tarde           | ![Ver más tarde](docs/capturas/ver-mas-tarde.png)                     |
-| Ver más tarde vacía     | ![Ver más tarde sin películas](docs/capturas/ver-mas-tarde-vacia.png) |
-| Panel de administración | ![Panel de administración](docs/capturas/admin.png)                   |
-| Cartelera en modo claro | ![Cartelera en modo claro](docs/capturas/modo-claro.png)              |
-| Cartelera en el móvil   | ![Cartelera en el móvil](docs/capturas/movil.png)                     |
+| Login                   | ![Login](assets/img/login.png)                                     |
+| Cartelera               | ![Cartelera](assets/img/cartelera.png)                             |
+| Detalle (ventana modal) | ![Detalle de una película](assets/img/tarjetaModal.png)                 |
+| Ver más tarde           | ![Ver más tarde](assets/img/verMasTade.png)                     |
+| Ver más tarde vacía     | ![Ver más tarde sin películas](assets/img/verMasTardeVacia.png) |
+| Panel de administración | ![Panel de administración](assets/img/admin.png)                   |
+| Cartelera en modo claro | ![Cartelera en modo claro](assets/img/modoClaro.png)              |
+| Cartelera en el móvil   | ![Cartelera en el móvil](assets/img/carteleraMovil.png)                     |
 
 ---
 
 ## 3. Decisiones técnicas
-
-En el código, cada decisión lleva un comentario con este formato: `// Decisión: X, porque ... (y no Y, porque ...)`.
-Están sobre todo en `js/cartelera.js`, `js/comun.js` y `js/favoritos.js`.
 
 ### Datos y asincronía
 

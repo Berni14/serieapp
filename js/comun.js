@@ -117,6 +117,7 @@ export function pintarNavbar(sesion, paginaActual) {
             <span class="small text-muted-app">
               ${escapeHTML(sesion.nombre)} <span class="role-badge role-${sesion.rol}">${sesion.rol}</span>
             </span>
+            <button type="button" class="btn btn-sm btn-outline-light btn-tema" id="btn-tema"></button>
             <button type="button" class="btn btn-sm btn-outline-light" id="btn-salir">
               ${sesion.rol === ROLES.INVITADO ? 'Iniciar sesión' : 'Cerrar sesión'}
             </button>
@@ -126,6 +127,44 @@ export function pintarNavbar(sesion, paginaActual) {
     </nav>`;
 
   document.getElementById('btn-salir').addEventListener('click', cerrarSesion);
+
+  const btnTema = document.getElementById('btn-tema');
+  pintarBotonTema(btnTema);
+  btnTema.addEventListener('click', () => {
+    aplicarTema(temaActual() === 'dark' ? 'light' : 'dark');
+    pintarBotonTema(btnTema);
+  });
+}
+
+/* ---------- 3b. Modo claro / oscuro ---------- */
+
+// El tema se guarda en localStorage ('tema') y se aplica en <html data-bs-theme="...">.
+// Cada HTML lo lee ya en el <head> con un script en línea, para que no haya un
+// "parpadeo" en oscuro antes de que carguen los módulos.
+const temaActual = () => document.documentElement.dataset.bsTheme === 'light' ? 'light' : 'dark';
+
+function aplicarTema(tema) {
+  document.documentElement.dataset.bsTheme = tema;
+  localStorage.setItem('tema', tema);
+}
+
+const ICONO_SOL = `
+  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+  </svg>`;
+const ICONO_LUNA = `
+  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+  </svg>`;
+
+/** El botón enseña el modo al que se cambia: sol en oscuro, luna en claro. */
+function pintarBotonTema(boton) {
+  const oscuro = temaActual() === 'dark';
+  const etiqueta = oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+  boton.innerHTML = oscuro ? ICONO_SOL : ICONO_LUNA;
+  boton.setAttribute('aria-label', etiqueta);
+  boton.title = etiqueta;
 }
 
 /* ---------- 4. Tarjeta de película ---------- */
@@ -148,7 +187,7 @@ const ICONO_GUARDAR = `
   </svg>`;
 
 /**
- * Botón de "Ver más tarde". `guardada` cambia su aspecto (clase is-saved).
+ * Botón de "Ver más tarde". `guardada` cambia el texto y aria-pressed (ya no el color).
  * @param {number} id
  * @param {boolean} guardada
  * @param {boolean} conTexto  false → solo icono (tarjeta) · true → icono y texto (modal)
@@ -156,7 +195,7 @@ const ICONO_GUARDAR = `
 export function botonGuardarHTML(id, guardada, conTexto = false) {
   const etiqueta = guardada ? 'Quitar de Ver más tarde' : 'Guardar en Ver más tarde';
   return `
-    <button type="button" class="btn-save ${guardada ? 'is-saved' : ''}" data-id="${id}"
+    <button type="button" class="btn-save" data-id="${id}"
             aria-pressed="${guardada}" aria-label="${etiqueta}" title="${etiqueta}">
       ${ICONO_GUARDAR}
       ${conTexto ? `<span>${guardada ? 'Guardada' : 'Ver más tarde'}</span>` : ''}

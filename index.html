@@ -1,93 +1,153 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es" data-bs-theme="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Cartelera de películas con datos de TMDB">
-  <title>Cartelera</title>
+  <head>
+    <!-- Aplica el tema guardado (claro/oscuro) antes de pintar, para que no parpadee -->
+    <script>
+      document.documentElement.dataset.bsTheme = localStorage.getItem('tema') === 'light' ? 'light' : 'dark';
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cartelera de películas con datos de TMDB"
+    />
+    <title>Cartelera</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/css/estilos.css" rel="stylesheet">
-</head>
-<body>
-  <!-- La navbar la pinta comun.js según el rol -->
-  <header id="navbar"></header>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="assets/css/estilos.css" rel="stylesheet" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      defer
+    ></script>
+    <script type="module" src="js/cartelera.js" defer></script>
+  </head>
+  <body>
+    <!-- La navbar la pinta comun.js según el rol -->
+    <header id="navbar"></header>
 
-  <main class="container py-4">
-    <header class="page-header">
-      <p class="page-eyebrow">Ahora en cines</p>
-      <h1 class="page-title">En cartelera</h1>
-      <p class="page-subtitle">Las películas que se proyectan esta semana en los cines de España.</p>
-    </header>
+    <main class="container py-4">
+      <header class="page-header">
+        <p class="page-eyebrow">Ahora en cines</p>
+        <h1 class="page-title">En cartelera</h1>
+        <p class="page-subtitle">
+          Las películas que se proyectan esta semana en los cines de España.
+        </p>
+      </header>
 
-    <!-- Novedades: los 5 últimos estrenos. Oculta hasta que llegan las películas;
+      <!-- Novedades: los 5 últimos estrenos. Oculta hasta que llegan las películas;
          no le afectan el buscador ni los filtros. -->
-    <section class="novedades" id="novedades" aria-labelledby="novedades-titulo" hidden>
-      <h2 class="section-title" id="novedades-titulo">Novedades</h2>
-      <div class="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-3 g-lg-4" id="rejilla-novedades"></div>
-    </section>
+      <section
+        class="novedades"
+        id="novedades"
+        aria-labelledby="novedades-titulo"
+        hidden
+      >
+        <h2 class="section-title" id="novedades-titulo">Novedades</h2>
+        <div
+          class="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-3 g-lg-4"
+          id="rejilla-novedades"
+        ></div>
+      </section>
 
-    <!-- Filtros: desactivados hasta que llegan las películas -->
-    <div class="browser-toolbar">
-      <div class="search-field">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input type="search" class="form-control" id="buscador" placeholder="Buscar por título…"
-               aria-label="Buscar por título" autocomplete="off" disabled>
-        <kbd title="Pulsa / para buscar">/</kbd>
+      <!-- Filtros: desactivados hasta que llegan las películas -->
+      <div class="browser-toolbar">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-4-4" />
+          </svg>
+          <input
+            type="search"
+            class="form-control"
+            id="buscador"
+            placeholder="Buscar por título…"
+            aria-label="Buscar por título"
+            autocomplete="off"
+            disabled
+          />
+          <kbd title="Pulsa / para buscar">/</kbd>
+        </div>
+        <select
+          class="form-select"
+          id="genero"
+          aria-label="Filtrar por género"
+          disabled
+        >
+          <option value="">Todos los géneros</option>
+        </select>
+        <select
+          class="form-select"
+          id="orden"
+          aria-label="Ordenar por"
+          disabled
+        >
+          <option value="popular">Más populares</option>
+          <option value="nota">Mejor valoradas</option>
+          <option value="fecha">Más recientes</option>
+          <option value="titulo">Título (A-Z)</option>
+        </select>
       </div>
-      <select class="form-select" id="genero" aria-label="Filtrar por género" disabled>
-        <option value="">Todos los géneros</option>
-      </select>
-      <select class="form-select" id="orden" aria-label="Ordenar por" disabled>
-        <option value="popular">Más populares</option>
-        <option value="nota">Mejor valoradas</option>
-        <option value="fecha">Más recientes</option>
-        <option value="titulo">Título (A-Z)</option>
-      </select>
-    </div>
 
-    <p class="results-count" id="contador" aria-live="polite"></p>
+      <p class="results-count" id="contador" aria-live="polite"></p>
 
-    <!-- Aquí cartelera.js pinta las tarjetas.
+      <!-- Aquí cartelera.js pinta las tarjetas.
          El spinner ya viene en el HTML para que se vea desde el primer momento,
          mientras se descargan Bootstrap y los módulos JS (cartelera.js lo sustituye al cargar). -->
-    <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl-5 g-3 g-lg-4" id="rejilla">
-      <div class="col-12">
-        <div class="state-box">
-          <h2 class="state-box-title">Cargando películas…</h2>
-          <p class="text-muted-app">Un momento, estamos pidiendo la cartelera a TMDB.</p>
-          <div class="spinner-border text-primary" role="status"></div>
+      <div
+        class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl-5 g-3 g-lg-4"
+        id="rejilla"
+      >
+        <div class="col-12">
+          <div class="state-box">
+            <h2 class="state-box-title">Cargando películas…</h2>
+            <p class="text-muted-app">
+              Un momento, estamos pidiendo la cartelera a TMDB.
+            </p>
+            <div class="spinner-border text-primary" role="status"></div>
+          </div>
         </div>
+      </div>
+
+      <!-- cartelera.js lo enseña solo cuando quedan películas por mostrar -->
+      <div class="text-center mt-4">
+        <button type="button" class="btn btn-primary" id="btn-ver-mas" hidden>
+          Ver más
+        </button>
+      </div>
+    </main>
+
+    <!-- Modal de detalle: cartelera.js rellena #modal-contenido con la película pulsada -->
+    <div class="modal fade" id="modal" tabindex="-1" aria-hidden="true">
+      <div
+        class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"
+      >
+        <div class="modal-content" id="modal-contenido"></div>
       </div>
     </div>
 
-    <!-- cartelera.js lo enseña solo cuando quedan películas por mostrar -->
-    <div class="text-center mt-4">
-      <button type="button" class="btn btn-primary" id="btn-ver-mas" hidden>Ver más</button>
-    </div>
-  </main>
-
-  <!-- Modal de detalle: cartelera.js rellena #modal-contenido con la película pulsada -->
-  <div class="modal fade" id="modal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content" id="modal-contenido"></div>
-    </div>
-  </div>
-
-  <footer class="app-footer">
-    <div class="container">
-      <p class="mb-1"><span class="app-footer-brand">Cartelera</span> · Proyecto final DWEC + DIW</p>
-      <p class="mb-0 small">
-        Datos e imágenes de <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>.
-        Este producto usa la API de TMDB, pero no está avalado ni certificado por TMDB.
-      </p>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script type="module" src="js/cartelera.js"></script>
-</body>
+    <footer class="app-footer">
+      <div class="container">
+        <p class="mb-1">
+          <span class="app-footer-brand">Cartelera</span> · Proyecto final DWEC
+          + DIW
+        </p>
+        <p class="mb-0 small">
+          Datos e imágenes de
+          <a href="https://www.themoviedb.org/" target="_blank" rel="noopener"
+            >TMDB</a
+          >. Este producto usa la API de TMDB, pero no está avalado ni
+          certificado por TMDB.
+        </p>
+      </div>
+    </footer>
+  </body>
 </html>

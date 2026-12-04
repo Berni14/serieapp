@@ -1,51 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es" data-bs-theme="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iniciar sesión · Cartelera</title>
+  <head>
+    <!-- Aplica el tema guardado (claro/oscuro) antes de pintar, para que no parpadee -->
+    <script>
+      document.documentElement.dataset.bsTheme = localStorage.getItem('tema') === 'light' ? 'light' : 'dark';
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar sesión · Cartelera</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="../assets/css/estilos.css" rel="stylesheet">
-</head>
-<body>
-  <main class="container login-page">
-    <div class="login-card card p-4 p-sm-5">
-      <h1 class="login-title text-center mb-0">Cartelera</h1>
-      <p class="text-muted-app text-center mb-4">Inicia sesión para guardar tus películas</p>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="../assets/css/estilos.css" rel="stylesheet" />
+    <script type="module" src="../js/login.js" defer></script>
+  </head>
+  <body>
+    <main class="container login-page">
+      <div class="login-card card p-4 p-sm-5">
+        <h1 class="login-title text-center mb-0">Cartelera</h1>
+        <p class="text-muted-app text-center mb-4">
+          Inicia sesión para guardar tus películas
+        </p>
 
-      <form id="form-login" novalidate>
-        <div class="mb-3">
-          <label for="usuario" class="form-label">Usuario</label>
-          <input type="text" class="form-control" id="usuario" name="usuario" autocomplete="username">
-        </div>
-        <div class="mb-3">
-          <label for="password" class="form-label">Contraseña</label>
-          <input type="password" class="form-control" id="password" name="password" autocomplete="current-password">
-        </div>
-        <!-- login.js escribe aquí los errores -->
-        <p class="text-danger small" id="error-login" aria-live="polite"></p>
-        <button type="submit" class="btn btn-primary w-100">Iniciar sesión</button>
-      </form>
+        <form id="form-login" novalidate>
+          <div class="mb-3">
+            <label for="usuario" class="form-label">Usuario</label>
+            <input
+              type="text"
+              class="form-control"
+              id="usuario"
+              name="usuario"
+              autocomplete="username"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Contraseña</label>
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+            />
+          </div>
+          <!-- login.js escribe aquí los errores -->
+          <p class="text-danger small" id="error-login" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary w-100">
+            Iniciar sesión
+          </button>
+        </form>
 
-      <div class="login-divider my-4"><span>o</span></div>
+        <div class="login-divider my-4"><span>o</span></div>
 
-      <button type="button" class="btn btn-outline-light w-100" id="btn-invitado">Entrar como invitado</button>
-      <p class="small text-muted-app text-center mt-2 mb-0">Como invitado puedes ver la cartelera.</p>
+        <button
+          type="button"
+          class="btn btn-outline-light w-100"
+          id="btn-invitado"
+        >
+          Entrar como invitado
+        </button>
+        <p class="small text-muted-app text-center mt-2 mb-0">
+          Como invitado puedes ver la cartelera.
+        </p>
 
-      <details class="login-demo mt-4">
-        <summary>Cuentas de prueba</summary>
-        <ul class="small mt-2 mb-0">
-          <li>Usuario: <code>usuario</code> / <code>usuario123</code></li>
-          <li>Admin: <code>admin</code> / <code>admin123</code></li>
-        </ul>
-      </details>
-    </div>
-  </main>
-
-  <script type="module" src="../js/login.js"></script>
-</body>
+        <details class="login-demo mt-4">
+          <summary>Cuentas de prueba</summary>
+          <ul class="small mt-2 mb-0">
+            <li>Usuario: <code>usuario</code> / <code>usuario123</code></li>
+            <li>Admin: <code>admin</code> / <code>admin123</code></li>
+          </ul>
+        </details>
+      </div>
+    </main>
+  </body>
 </html>

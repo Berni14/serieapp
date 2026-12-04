@@ -39,9 +39,32 @@
   --transition: .2s ease;
 }
 
+/* Modo claro: mismos tokens con otros valores. Se activa con <html data-bs-theme="light">
+   (lo pone el botón de la navbar, ver comun.js). Los colores cálidos se oscurecen
+   para que sigan cumpliendo WCAG AA sobre fondo claro. */
+[data-bs-theme="light"] {
+  --color-bg:             #F5F3EE;  /* Fondo general: blanco roto */
+  --color-bg-rgb:         245, 243, 238;
+  --color-surface:        #FFFFFF;  /* Tarjetas, navbar, modales */
+  --color-surface-2:      #ECE9E2;  /* Hover de superficies, inputs */
+  --color-border:         #D6D2C8;  /* Bordes y separadores */
+  --color-primary:        #C2412D;  /* Coral oscuro (5.3:1 con texto blanco) */
+  --color-primary-rgb:    194, 65, 45;
+  --color-primary-hover:  #A93623;
+  --color-primary-active: #8F2D1D;
+  --color-on-primary:     #FFFFFF;
+  --color-accent:         #8A5A00;  /* Ámbar oscuro: valoraciones, foco (5.4:1) */
+  --color-accent-rgb:     138, 90, 0;
+  --color-text:           #14172A;  /* Texto principal */
+  --color-text-rgb:       20, 23, 42;
+  --color-muted:          #555B70;  /* Texto secundario (6.3:1) */
+}
+[data-bs-theme="light"] .modal-backdrop { --bs-backdrop-bg: #000; --bs-backdrop-opacity: .5; }
+
 /* ---------- 2. Mapeo a Bootstrap 5.3 ---------- */
 :root,
-[data-bs-theme="dark"] {
+[data-bs-theme="dark"],
+[data-bs-theme="light"] {
   --bs-body-bg: var(--color-bg);
   --bs-body-bg-rgb: var(--color-bg-rgb);
   --bs-body-color: var(--color-text);
@@ -199,8 +222,6 @@ button:focus-visible {
 
 /* ---------- Cabecera de página ---------- */
 .page-header {
-  border-left: 4px solid var(--color-primary);
-  padding-left: 1rem;
   margin-bottom: 1.75rem;
 }
 .page-eyebrow {
@@ -400,7 +421,6 @@ button:focus-visible {
 
 /* ---------- Modal de detalle ---------- */
 .modal-backdrop { --bs-backdrop-bg: var(--color-bg); --bs-backdrop-opacity: .85; }
-.modal-content { border-top: 4px solid var(--color-primary); }
 .modal-header { border-bottom-color: var(--color-border); }
 .movie-detail-title { font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1; }
 .movie-detail-poster {
@@ -459,7 +479,6 @@ button:focus-visible {
 .login-card {
   width: 100%;
   max-width: 420px;
-  border-top: 3px solid var(--color-primary);
 }
 
 .login-title {
@@ -546,4 +565,14 @@ button:focus-visible {
   font-size: 1.25rem;
   letter-spacing: .04em;
   color: var(--color-primary);
+}
+
+/* Botón de modo claro/oscuro en la navbar (solo icono) */
+.btn-tema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
 }

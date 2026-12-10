@@ -5,13 +5,13 @@
  *  3. Navbar
  *  4. HTML de la tarjeta de película
  */
-import { ROLES } from './config.js';
+import { ROLES } from "./config.js";
 
 /* ---------- 0. Rutas ---------- */
 
 // index.html está en la raíz y el resto de páginas en paginas/.
 // Desde paginas/ hay que subir una carpeta ('../') para llegar a la raíz.
-const RAIZ = location.pathname.includes('/paginas/') ? '../' : '';
+const RAIZ = location.pathname.includes("/paginas/") ? "../" : "";
 
 /** Ruta a una página, escrita desde la raíz: ruta('paginas/login.html'). Funciona desde cualquier página. */
 export const ruta = (archivo) => RAIZ + archivo;
@@ -22,7 +22,7 @@ export const ruta = (archivo) => RAIZ + archivo;
 export function obtenerSesion() {
   // try/catch: si alguien ha tocado el localStorage a mano y el JSON está roto, JSON.parse lanza un error
   try {
-    const sesion = JSON.parse(localStorage.getItem('sesion'));
+    const sesion = JSON.parse(localStorage.getItem("sesion"));
     // Un rol que no existe se trata como "sin sesión" (si no, la página redirigiría a sí misma sin parar)
     return Object.values(ROLES).includes(sesion?.rol) ? sesion : null;
   } catch {
@@ -31,12 +31,12 @@ export function obtenerSesion() {
 }
 
 export function guardarSesion(sesion) {
-  localStorage.setItem('sesion', JSON.stringify(sesion));
+  localStorage.setItem("sesion", JSON.stringify(sesion));
 }
 
 export function cerrarSesion() {
-  localStorage.removeItem('sesion');
-  location.href = ruta('paginas/login.html');
+  localStorage.removeItem("sesion");
+  location.href = ruta("paginas/login.html");
 }
 
 /**
@@ -47,11 +47,11 @@ export function cerrarSesion() {
 export function protegerPagina(rolesPermitidos) {
   const sesion = obtenerSesion();
   if (!sesion) {
-    location.replace(ruta('paginas/login.html'));
+    location.replace(ruta("paginas/login.html"));
     return null;
   }
   if (!rolesPermitidos.includes(sesion.rol)) {
-    location.replace(ruta('index.html'));
+    location.replace(ruta("index.html"));
     return null;
   }
   return sesion;
@@ -67,7 +67,14 @@ const claveFavoritos = (sesion) => `favoritos_${sesion.usuario}`;
 export function leerFavoritos(sesion) {
   try {
     const lista = JSON.parse(localStorage.getItem(claveFavoritos(sesion)));
-    return Array.isArray(lista) ? lista : [];
+    // Se quitan las entradas que no son películas (p. ej. un null guardado por un fallo antiguo):
+    // si no, peli.id lanza un error y la cartelera del rol usuario no carga.
+    return Array.isArray(lista)
+      ? lista.filter(
+          (peli) =>
+            peli && typeof peli.id === "number" && Array.isArray(peli.generos),
+        )
+      : [];
   } catch {
     return [];
   }
@@ -80,9 +87,21 @@ export function guardarFavoritos(sesion, lista) {
 /* ---------- 3. Navbar ---------- */
 
 const ENLACES = [
-  { archivo: 'index.html', texto: 'Cartelera', roles: [ROLES.INVITADO, ROLES.USUARIO, ROLES.ADMIN] },
-  { archivo: 'paginas/favoritos.html', texto: 'Ver más tarde', roles: [ROLES.USUARIO] },
-  { archivo: 'paginas/admin.html', texto: 'Administración', roles: [ROLES.ADMIN] },
+  {
+    archivo: "index.html",
+    texto: "Cartelera",
+    roles: [ROLES.INVITADO, ROLES.USUARIO, ROLES.ADMIN],
+  },
+  {
+    archivo: "paginas/favoritos.html",
+    texto: "Ver más tarde",
+    roles: [ROLES.USUARIO],
+  },
+  {
+    archivo: "paginas/admin.html",
+    texto: "Administración",
+    roles: [ROLES.ADMIN],
+  },
 ];
 
 /**
@@ -92,21 +111,20 @@ const ENLACES = [
  * @param {string} paginaActual  p. ej. 'paginas/favoritos.html', para marcar el enlace activo
  */
 export function pintarNavbar(sesion, paginaActual) {
-  const enlaces = ENLACES
-    .filter((enlace) => enlace.roles.includes(sesion.rol))
+  const enlaces = ENLACES.filter((enlace) => enlace.roles.includes(sesion.rol))
     .map(({ archivo, texto }) => {
       const activo = archivo === paginaActual;
       return `
         <li class="nav-item">
-          <a class="nav-link ${activo ? 'active' : ''}" href="${ruta(archivo)}" ${activo ? 'aria-current="page"' : ''}>${texto}</a>
+          <a class="nav-link ${activo ? "active" : ""}" href="${ruta(archivo)}" ${activo ? 'aria-current="page"' : ""}>${texto}</a>
         </li>`;
     })
-    .join('');
+    .join("");
 
-  document.getElementById('navbar').innerHTML = `
+  document.getElementById("navbar").innerHTML = `
     <nav class="navbar navbar-expand-md" aria-label="Navegación principal">
       <div class="container">
-        <a class="navbar-brand" href="${ruta('index.html')}">Cartelera</a>
+        <a class="navbar-brand" href="${ruta("index.html")}">Cartelera</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                 aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
           <span class="navbar-toggler-icon"></span>
@@ -119,19 +137,19 @@ export function pintarNavbar(sesion, paginaActual) {
             </span>
             <button type="button" class="btn btn-sm btn-outline-light btn-tema" id="btn-tema"></button>
             <button type="button" class="btn btn-sm btn-outline-light" id="btn-salir">
-              ${sesion.rol === ROLES.INVITADO ? 'Iniciar sesión' : 'Cerrar sesión'}
+              ${sesion.rol === ROLES.INVITADO ? "Iniciar sesión" : "Cerrar sesión"}
             </button>
           </div>
         </div>
       </div>
     </nav>`;
 
-  document.getElementById('btn-salir').addEventListener('click', cerrarSesion);
+  document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
 
-  const btnTema = document.getElementById('btn-tema');
+  const btnTema = document.getElementById("btn-tema");
   pintarBotonTema(btnTema);
-  btnTema.addEventListener('click', () => {
-    aplicarTema(temaActual() === 'dark' ? 'light' : 'dark');
+  btnTema.addEventListener("click", () => {
+    aplicarTema(temaActual() === "dark" ? "light" : "dark");
     pintarBotonTema(btnTema);
   });
 }
@@ -141,11 +159,12 @@ export function pintarNavbar(sesion, paginaActual) {
 // El tema se guarda en localStorage ('tema') y se aplica en <html data-bs-theme="...">.
 // Cada HTML lo lee ya en el <head> con un script en línea, para que no haya un
 // "parpadeo" en oscuro antes de que carguen los módulos.
-const temaActual = () => document.documentElement.dataset.bsTheme === 'light' ? 'light' : 'dark';
+const temaActual = () =>
+  document.documentElement.dataset.bsTheme === "light" ? "light" : "dark";
 
 function aplicarTema(tema) {
   document.documentElement.dataset.bsTheme = tema;
-  localStorage.setItem('tema', tema);
+  localStorage.setItem("tema", tema);
 }
 
 const ICONO_SOL = `
@@ -160,10 +179,10 @@ const ICONO_LUNA = `
 
 /** El botón enseña el modo al que se cambia: sol en oscuro, luna en claro. */
 function pintarBotonTema(boton) {
-  const oscuro = temaActual() === 'dark';
-  const etiqueta = oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+  const oscuro = temaActual() === "dark";
+  const etiqueta = oscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
   boton.innerHTML = oscuro ? ICONO_SOL : ICONO_LUNA;
-  boton.setAttribute('aria-label', etiqueta);
+  boton.setAttribute("aria-label", etiqueta);
   boton.title = etiqueta;
 }
 
@@ -171,15 +190,15 @@ function pintarBotonTema(boton) {
 
 /** Escapa el texto para meterlo en HTML sin que se interprete como etiquetas (p. ej. un título con "<"). */
 export function escapeHTML(texto) {
-  return String(texto ?? '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
+  return String(texto ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 }
 
 /** 7.46 → '7.5'. Sin votos (0) → '—'. */
-export const formatoNota = (nota) => (nota > 0 ? nota.toFixed(1) : '—');
+export const formatoNota = (nota) => (nota > 0 ? nota.toFixed(1) : "—");
 
 const ICONO_GUARDAR = `
   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -187,23 +206,26 @@ const ICONO_GUARDAR = `
   </svg>`;
 
 /**
- * Botón de "Ver más tarde". `guardada` cambia el texto y aria-pressed (ya no el color).
+ * Botón de "Ver más tarde". `guardada` cambia el texto, aria-pressed y la clase is-saved (color).
  * @param {number} id
  * @param {boolean} guardada
  * @param {boolean} conTexto  false → solo icono (tarjeta) · true → icono y texto (modal)
  */
 export function botonGuardarHTML(id, guardada, conTexto = false) {
-  const etiqueta = guardada ? 'Quitar de Ver más tarde' : 'Guardar en Ver más tarde';
+  const etiqueta = guardada
+    ? "Quitar de Ver más tarde"
+    : "Guardar en Ver más tarde";
+
   return `
     <button type="button" class="btn-save" data-id="${id}"
             aria-pressed="${guardada}" aria-label="${etiqueta}" title="${etiqueta}">
       ${ICONO_GUARDAR}
-      ${conTexto ? `<span>${guardada ? 'Guardada' : 'Ver más tarde'}</span>` : ''}
+      ${conTexto ? `<span>${guardada ? "Guardada" : "Ver más tarde"}</span>` : ""}
     </button>`;
 }
 
 /** Póster, o un recuadro con el título si la película no tiene imagen. */
-export function posterHTML({ titulo, poster }, clase = '') {
+export function posterHTML({ titulo, poster }, clase = "") {
   return poster
     ? `<img src="${poster}" alt="Póster de ${escapeHTML(titulo)}" class="${clase}" loading="lazy" width="342" height="513">`
     : `<div class="poster-fallback ${clase}"><span>${escapeHTML(titulo)}</span></div>`;
@@ -214,10 +236,13 @@ export function posterHTML({ titulo, poster }, clase = '') {
  * @param {object} peli
  * @param {{ guardada?: boolean, puedeGuardar?: boolean }} opciones
  */
-export function tarjetaHTML(peli, { guardada = false, puedeGuardar = false } = {}) {
+export function tarjetaHTML(
+  peli,
+  { guardada = false, puedeGuardar = false } = {},
+) {
   const { id, titulo, nota, fecha, generos } = peli;
-  const anio = fecha ? fecha.slice(0, 4) : 'Sin fecha';
-  const textoGeneros = generos.slice(0, 2).join(', ') || 'Sin género';
+  const anio = fecha ? fecha.slice(0, 4) : "Sin fecha";
+  const textoGeneros = generos.slice(0, 2).join(", ") || "Sin género";
 
   // Decisión: el id va en data-id, porque así al pulsar se sabe qué película es leyendo dataset.id
   // (y no buscando por el título, que se puede repetir).
@@ -227,7 +252,7 @@ export function tarjetaHTML(peli, { guardada = false, puedeGuardar = false } = {
         <div class="movie-card-poster">
           ${posterHTML(peli)}
           <span class="rating-badge movie-card-rating">★ ${formatoNota(nota)}</span>
-          ${puedeGuardar ? botonGuardarHTML(id, guardada) : ''}
+          ${puedeGuardar ? botonGuardarHTML(id, guardada) : ""}
         </div>
         <div class="movie-card-body">
           <h3 class="movie-card-title">
@@ -240,7 +265,7 @@ export function tarjetaHTML(peli, { guardada = false, puedeGuardar = false } = {
 }
 
 /** Recuadro centrado para los mensajes de carga, error y lista vacía. */
-export function mensajeHTML(titulo, texto, extra = '') {
+export function mensajeHTML(titulo, texto, extra = "") {
   return `
     <div class="col-12">
       <div class="state-box">

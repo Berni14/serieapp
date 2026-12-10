@@ -56,7 +56,15 @@ const puedeGuardar = sesion?.rol === ROLES.USUARIO;
 /** Pide una ruta de la API y devuelve el JSON. Lanza un error si la respuesta no es correcta. */
 async function pedirAPI(ruta, parametros = '') {
   const url = `${API_URL}${ruta}?api_key=${API_KEY}&language=es-ES${parametros}`;
-  const respuesta = await fetch(url);
+  // fetch lanza un TypeError cuando ni siquiera hay respuesta (sin internet, servidor caído…).
+  // Decisión: traducirlo AQUÍ, porque así solo los fallos de red dicen "revisa tu conexión"
+  // (y no en el catch de cargarPeliculas, donde cualquier error de programación también es un TypeError).
+  let respuesta;
+  try {
+    respuesta = await fetch(url);
+  } catch {
+    throw new Error('No se ha podido conectar con TMDB. Revisa tu conexión a internet.');
+  }
 
   // Decisión: comprobar response.ok, porque fetch NO lanza error con un 401 o un 500
   // (y no usar el JSON directamente, porque sería un objeto de error de TMDB y no las películas).
@@ -118,9 +126,8 @@ async function cargarPeliculas() {
   } catch (error) {
     // Decisión: el error se enseña en la página, porque si solo sale en la consola el usuario no lo ve
     // (y no un alert(), que bloquea la página y no deja reintentar).
-    // fetch lanza un TypeError cuando ni siquiera hay respuesta (sin internet, servidor caído…)
-    rejilla.innerHTML = mensajeHTML('No se han podido cargar las películas',
-      error instanceof TypeError ? 'No se ha podido conectar con TMDB. Revisa tu conexión a internet.' : error.message,
+    console.error(error); // para poder ver el detalle en la consola
+    rejilla.innerHTML = mensajeHTML('No se han podido cargar las películas', escapeHTML(error.message),
       '<button type="button" class="btn btn-primary" id="btn-reintentar">Reintentar</button>');
   }
 }
@@ -221,7 +228,9 @@ function cambiarFavorito(id) {
   } else {
     // Decisión: spread para crear una lista nueva con la película al final
     // (y no push, que cambiaría la lista original en vez de crear otra).
-    favoritos = [...favoritos, peliculas.find((peli) => peli.id === id)];
+    const peli = peliculas.find((p) => p.id === id);
+    if (!peli) return; // no debería pasar, pero así nunca se guarda un null
+    favoritos = [...favoritos, peli];
   }
   guardarFavoritos(sesion, favoritos);
   pintar();
